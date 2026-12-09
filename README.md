@@ -18,7 +18,7 @@ npm run preview
 
 ## Launch and downloads
 
-The countdown reads the timestamp from the release date in `index.html`. It counts down to December 11, 2026 at midnight in Brasília (UTC−03:00) and disappears once the date arrives. Download links depend on the published release.
+The countdown reads the timestamp from the release date in `index.html`. It counts down to December 12, 2026 at midnight in Brasília (UTC−03:00) and disappears once the date arrives. Download links depend on the published release.
 
 The page watches the `mojo-latest` release tag in [`romajs/game-downloads`](https://github.com/romajs/game-downloads). Publish the packages below with those exact names to enable the matching buttons:
 
