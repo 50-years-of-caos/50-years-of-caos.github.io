@@ -23,6 +23,8 @@ The countdown reads the timestamp from the release date in `index.html`. It coun
 The page watches the `mojo-latest` release tag in [`romajs/game-downloads`](https://github.com/romajs/game-downloads). Publish the packages below with those exact names to enable the matching buttons:
 
 - `Oli-macOS.zip`
+- `Oli-Windows-x86_64.zip`
+- `Oli-Linux-x86_64.tar.gz`
 - `Oli-Batocera-x86_64.zip`
 - `Oli-Batocera-Pi5.zip`
 

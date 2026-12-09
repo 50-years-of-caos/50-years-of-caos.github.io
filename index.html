@@ -27,10 +27,22 @@
               <time id="release-date" datetime="2026-12-11T00:00:00-03:00">December 11, 2026</time>
             </p>
             <dl class="countdown" data-countdown aria-label="Time until release" hidden>
-              <div><dt>Days</dt><dd data-unit="days"></dd></div>
-              <div><dt>Hours</dt><dd data-unit="hours"></dd></div>
-              <div><dt>Minutes</dt><dd data-unit="minutes"></dd></div>
-              <div><dt>Seconds</dt><dd data-unit="seconds"></dd></div>
+              <div>
+                <dt>Days</dt>
+                <dd><span class="unlit-segments" aria-hidden="true">88</span><span data-unit="days"></span></dd>
+              </div>
+              <div>
+                <dt>Hours</dt>
+                <dd><span class="unlit-segments" aria-hidden="true">88</span><span data-unit="hours"></span></dd>
+              </div>
+              <div>
+                <dt>Minutes</dt>
+                <dd><span class="unlit-segments" aria-hidden="true">88</span><span data-unit="minutes"></span></dd>
+              </div>
+              <div>
+                <dt>Seconds</dt>
+                <dd><span class="unlit-segments" aria-hidden="true">88</span><span data-unit="seconds"></span></dd>
+              </div>
             </dl>
             <a class="button" href="#downloads"><span class="menu-cursor" aria-hidden="true"></span>Get the game</a>
           </div>
@@ -45,9 +57,9 @@
           </div>
           <figure class="story-shot">
             <img class="story-art" src="./images/memory-workshop.webp" alt="A brass portal frames the amber-lit workshop and fragments of Oli’s memories." width="960" height="540" loading="lazy" />
-            <figcaption class="dialogue">
-              <span>OBSOLETE</span>
-              <q>Guess who’s out of the recycle bin.</q>
+            <figcaption class="story-caption">
+              <span>Inside Oli’s memories</span>
+              <p>The workshop, the stage, the rooftops and the mines. Four worlds collide.</p>
             </figcaption>
           </figure>
         </div>
@@ -62,25 +74,41 @@
             <a class="asset-credits" href="./asset-credits.txt">Asset credits</a>
           </div>
           <ul class="platforms">
-            <li data-platform="macos">
+            <li class="platform-macos" data-platform="macos">
               <div class="platform-name">
-                <img class="platform-icon platform-icon-apple" src="./icons/apple.svg" alt="" width="32" height="32" />
+                <span class="platform-icon"><img src="./icons/apple.svg" alt="" width="26" height="26" /></span>
                 <div><strong>macOS</strong><span>Apple Silicon / Intel</span></div>
               </div>
               <span class="platform-status" data-pending>Coming soon</span>
               <a class="platform-download" data-download hidden aria-label="Download for macOS">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
             </li>
-            <li data-platform="batocera">
+            <li class="platform-windows" data-platform="windows">
               <div class="platform-name">
-                <img class="platform-icon" src="./icons/batocera.png" alt="" width="32" height="32" />
+                <span class="platform-icon"><img src="./icons/windows.svg" alt="" width="26" height="26" /></span>
+                <div><strong>Windows</strong><span>PC · x86-64</span></div>
+              </div>
+              <span class="platform-status" data-pending>Not yet available</span>
+              <a class="platform-download" data-download hidden aria-label="Download for Windows">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
+            </li>
+            <li class="platform-linux" data-platform="linux">
+              <div class="platform-name">
+                <span class="platform-icon"><img src="./icons/linux.svg" alt="" width="26" height="26" /></span>
+                <div><strong>Linux</strong><span>PC · x86-64</span></div>
+              </div>
+              <span class="platform-status" data-pending>Not yet available</span>
+              <a class="platform-download" data-download hidden aria-label="Download for Linux">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
+            </li>
+            <li class="platform-batocera" data-platform="batocera">
+              <div class="platform-name">
+                <span class="platform-icon"><img src="./icons/batocera.png" alt="" width="26" height="26" /></span>
                 <div><strong>Batocera</strong><span>PC · x86-64</span></div>
               </div>
               <span class="platform-status" data-pending>Coming soon</span>
               <a class="platform-download" data-download hidden aria-label="Download for Batocera PC">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
             </li>
-            <li data-platform="pi5">
+            <li class="platform-batocera" data-platform="pi5">
               <div class="platform-name">
-                <img class="platform-icon" src="./icons/batocera.png" alt="" width="32" height="32" />
+                <span class="platform-icon"><img src="./icons/batocera.png" alt="" width="26" height="26" /></span>
                 <div><strong>Batocera</strong><span>Raspberry Pi 5 · ARM64</span></div>
               </div>
               <span class="platform-status" data-pending>Coming soon</span>
@@ -102,8 +130,8 @@
 
     <footer class="site-footer">
       <div class="section-inner footer-layout">
-        <a class="game-mark" href="#title" aria-label="Oli — 50 Years of Chaos, back to top">
-          <img src="./images/mojo-logo.webp" alt="" width="1774" height="887" loading="lazy" />
+        <a class="console-mark" href="#title" aria-label="Mojo, back to top">
+          <img src="./images/mojo-console.webp" alt="" width="480" height="163" loading="lazy" />
         </a>
         <img class="studio-mark" src="./images/roma-js-studio.webp" alt="Roma JS Game Studios" width="480" height="168" loading="lazy" />
         <p class="footer-credit">

@@ -13,3 +13,13 @@ Apple icon
 Simple Icons contributors, https://simpleicons.org/
 CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
 Apple is a trademark of Apple Inc. Icon shown in white to identify the macOS download.
+
+DSEG7 Classic Bold
+Copyright keshikan, https://www.keshikan.net/fonts-e.html
+SIL Open Font License 1.1. Full notice: licenses/OFL-DSEG.txt
+
+Windows and Linux icons
+Original-color icons from Devicon: https://github.com/devicons/devicon
+MIT notice: licenses/MIT-Devicon.txt
+Tux originally drawn by Larry Ewing with GIMP.
+Windows is a trademark of Microsoft Corporation.

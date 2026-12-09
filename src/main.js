@@ -3,6 +3,8 @@ import "./style.css";
 const RELEASE_API = "https://api.github.com/repos/romajs/game-downloads/releases/tags/mojo-latest";
 const EXPECTED_ASSETS = {
   macos: "Oli-macOS.zip",
+  windows: "Oli-Windows-x86_64.zip",
+  linux: "Oli-Linux-x86_64.tar.gz",
   batocera: "Oli-Batocera-x86_64.zip",
   pi5: "Oli-Batocera-Pi5.zip",
 };
