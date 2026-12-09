@@ -1,0 +1,15 @@
+Barlow Semi Condensed
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow).
+SIL Open Font License 1.1. Full notice: licenses/OFL-Barlow.txt
+Web fonts from Fontsource: https://fontsource.org/fonts/barlow-semi-condensed
+
+Batocera joystick icon
+Batocera contributors, via https://github.com/Hew-ux/batocera-assets
+Creative Commons Attribution 4.0: https://creativecommons.org/licenses/by/4.0/
+Original file displayed at a smaller size:
+https://github.com/Hew-ux/batocera-assets/blob/240b30da5353f88b117ea5727722f2cd642cf664/logos/joystick-white-outlined-icon.png
+
+Apple icon
+Simple Icons contributors, https://simpleicons.org/
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Apple is a trademark of Apple Inc. Icon shown in white to identify the macOS download.

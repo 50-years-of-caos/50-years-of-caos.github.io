@@ -1,6 +1,22 @@
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("./fonts/barlow-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("./fonts/barlow-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
-  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-family: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
   font-synthesis: none;
   --ink: #100f1e;
   --surface: #171427;
@@ -34,10 +50,10 @@ a:focus-visible {
 h1, h2, p, figure, dl, dd { margin: 0; }
 
 h2 {
-  font-size: clamp(2.5rem, 4.25vw, 4.35rem);
+  font-size: clamp(2.65rem, 4.6vw, 4.6rem);
   font-weight: 700;
   line-height: 1.02;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -172,6 +188,7 @@ h2 {
   background: #553045;
   box-shadow: inset 3px 0 var(--gold), 0 0 1.3rem #ffc45e24;
   color: var(--text);
+  font-size: 1.13rem;
   font-weight: 700;
   text-decoration: none;
   transition: background 160ms, color 160ms;
@@ -217,11 +234,11 @@ h2 {
 }
 
 .story p, .downloads p {
-  max-width: 36ch;
+  max-width: 41ch;
   margin-top: 1.2rem;
   color: var(--muted);
-  font-size: clamp(1rem, 1.5vw, 1.12rem);
-  line-height: 1.65;
+  font-size: clamp(1.08rem, 1.6vw, 1.23rem);
+  line-height: 1.55;
 }
 
 .story-shot {
@@ -231,10 +248,7 @@ h2 {
   box-shadow: inset 0 0 0 1px #0c0914, 0 1.15rem 3rem #06050ca6;
 }
 
-.story-shot .scene {
-  border-radius: 0;
-  box-shadow: none;
-}
+.story-art { width: 100%; }
 
 .dialogue {
   display: grid;
@@ -293,6 +307,15 @@ h2 {
   color: var(--gold);
 }
 
+.asset-credits {
+  display: block;
+  width: fit-content;
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.87rem;
+  text-underline-offset: 0.16em;
+}
+
 .platforms {
   margin: 0;
   padding: 0;
@@ -319,8 +342,30 @@ h2 {
   box-shadow: inset 3px 0 var(--gold);
 }
 
-.platforms strong { display: block; }
-.platforms li > div > span,
+.platform-name {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.platform-icon {
+  flex: 0 0 auto;
+  width: 1.8rem;
+  height: 1.8rem;
+  object-fit: contain;
+}
+
+.platform-icon-apple {
+  padding: 0.13rem;
+  filter: invert(1);
+}
+
+.platform-name strong {
+  display: block;
+  font-size: 1.17rem;
+}
+
+.platform-name span,
 .platform-status,
 .platform-download small {
   color: var(--muted);
@@ -360,23 +405,34 @@ h2 {
 }
 
 .site-footer {
-  display: grid;
-  justify-items: center;
-  gap: 0.95rem;
-  padding: 2.25rem 1.25rem;
+  padding-block: 2.1rem;
   border-top: 1px solid var(--rule);
   background: #0b0912;
   color: var(--muted);
-  text-align: center;
+}
+
+.footer-layout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+}
+
+.game-mark {
+  width: clamp(6.25rem, 12vw, 9.125rem);
+  justify-self: start;
 }
 
 .studio-mark {
-  width: 9.25rem;
+  width: clamp(10rem, 20vw, 14rem);
+  justify-self: center;
 }
 
 .footer-credit {
-  font-size: 0.95rem;
+  justify-self: end;
+  font-size: 0.9rem;
   line-height: 1.65;
+  text-align: right;
 }
 
 .footer-credit a {
@@ -411,6 +467,20 @@ h2 {
   }
 
   .finale h2, .finale .scene { grid-area: auto; }
+
+  .footer-layout {
+    width: min(100% - 2rem, 26rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+  }
+
+  .game-mark { justify-self: center; }
+
+  .footer-credit {
+    grid-column: 1 / -1;
+    justify-self: center;
+    text-align: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

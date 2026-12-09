@@ -8,7 +8,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Oli — 50 Years of Chaos" />
     <meta property="og:description" content="The party is ready. The AI has other plans. Coming December 11, 2026." />
-    <meta property="og:image" content="https://romajs.github.io/mojo-50-years-of-caos-site/images/obsolete-awakens.webp" />
+    <meta property="og:image" content="https://romajs.github.io/mojo-50-years-of-caos-site/images/memory-workshop.webp" />
     <title>Oli — 50 Years of Chaos</title>
   </head>
   <body>
@@ -44,9 +44,7 @@
             <p>Oli only wanted to preview his birthday slideshow. Instead, he wakes up OBSOLETE, a retired AI that pulls him into his own memories. He’ll have to fight his way back to the party.</p>
           </div>
           <figure class="story-shot">
-            <div class="scene">
-              <img data-parallax src="./images/obsolete-awakens.webp" alt="Oli recoils as OBSOLETE’s violet eye appears on the workshop CRT." width="960" height="540" loading="lazy" />
-            </div>
+            <img class="story-art" src="./images/memory-workshop.webp" alt="A brass portal frames the amber-lit workshop and fragments of Oli’s memories." width="960" height="540" loading="lazy" />
             <figcaption class="dialogue">
               <span>OBSOLETE</span>
               <q>Guess who’s out of the recycle bin.</q>
@@ -61,20 +59,30 @@
             <h2 id="downloads-title">Get the game.</h2>
             <p data-release-label>Downloads open as builds become available.</p>
             <a class="release-notes" data-release-notes hidden>Release notes ↗</a>
+            <a class="asset-credits" href="./asset-credits.txt">Asset credits</a>
           </div>
           <ul class="platforms">
             <li data-platform="macos">
-              <div><strong>macOS</strong><span>Apple Silicon / Intel</span></div>
+              <div class="platform-name">
+                <img class="platform-icon platform-icon-apple" src="./icons/apple.svg" alt="" width="32" height="32" />
+                <div><strong>macOS</strong><span>Apple Silicon / Intel</span></div>
+              </div>
               <span class="platform-status" data-pending>Coming soon</span>
               <a class="platform-download" data-download hidden aria-label="Download for macOS">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
             </li>
             <li data-platform="batocera">
-              <div><strong>Batocera</strong><span>PC · x86-64</span></div>
+              <div class="platform-name">
+                <img class="platform-icon" src="./icons/batocera.png" alt="" width="32" height="32" />
+                <div><strong>Batocera</strong><span>PC · x86-64</span></div>
+              </div>
               <span class="platform-status" data-pending>Coming soon</span>
               <a class="platform-download" data-download hidden aria-label="Download for Batocera PC">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
             </li>
             <li data-platform="pi5">
-              <div><strong>Batocera</strong><span>Raspberry Pi 5 · ARM64</span></div>
+              <div class="platform-name">
+                <img class="platform-icon" src="./icons/batocera.png" alt="" width="32" height="32" />
+                <div><strong>Batocera</strong><span>Raspberry Pi 5 · ARM64</span></div>
+              </div>
               <span class="platform-status" data-pending>Coming soon</span>
               <a class="platform-download" data-download hidden aria-label="Download for Batocera on Raspberry Pi 5">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
             </li>
@@ -93,11 +101,16 @@
     </main>
 
     <footer class="site-footer">
-      <img class="studio-mark" src="./images/roma-js-studio.webp" alt="Roma JS Game Studios" width="480" height="168" loading="lazy" />
-      <p class="footer-credit">
-        Made with <span class="pixel-heart" role="img" aria-label="love"></span>
-        by <a href="https://www.romajs.dev/support">Romualdo Santos</a>
-      </p>
+      <div class="section-inner footer-layout">
+        <a class="game-mark" href="#title" aria-label="Oli — 50 Years of Chaos, back to top">
+          <img src="./images/mojo-logo.webp" alt="" width="1774" height="887" loading="lazy" />
+        </a>
+        <img class="studio-mark" src="./images/roma-js-studio.webp" alt="Roma JS Game Studios" width="480" height="168" loading="lazy" />
+        <p class="footer-credit">
+          Made with <span class="pixel-heart" role="img" aria-label="love"></span>
+          by <a href="https://www.romajs.dev/support">Romualdo Santos</a>
+        </p>
+      </div>
     </footer>
     <script type="module" src="/src/main.js"></script>
   </body>
