@@ -3,17 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0e0c0d" />
-    <meta name="description" content="Oli — 50 Years of Chaos. A pixel-art action platformer about a birthday derailed by a rogue AI." />
+    <meta name="theme-color" content="#100f1e" />
+    <meta name="description" content="Oli — 50 Years of Chaos. A pixel-art action platformer where a birthday slideshow wakes up an obsolete AI." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Oli — 50 Years of Chaos" />
     <meta property="og:description" content="The party is ready. The AI has other plans. Coming December 11, 2026." />
-    <meta property="og:image" content="https://romajs.github.io/mojo-50-years-of-caos-site/images/hall-arrival.webp" />
+    <meta property="og:image" content="https://romajs.github.io/mojo-50-years-of-caos-site/images/obsolete-awakens.webp" />
     <title>Oli — 50 Years of Chaos</title>
   </head>
   <body>
     <main>
       <section class="hero" aria-labelledby="title">
+        <div class="scope" aria-hidden="true">
+          <div class="scope-trace"></div>
+        </div>
         <div class="hero-content">
           <h1 id="title" class="hero-title">
             <img src="./images/mojo-logo.webp" alt="Oli — 50 Years of Chaos" width="1774" height="887" fetchpriority="high" />
@@ -29,7 +32,7 @@
               <div><dt>Minutes</dt><dd data-unit="minutes"></dd></div>
               <div><dt>Seconds</dt><dd data-unit="seconds"></dd></div>
             </dl>
-            <a class="button" href="#downloads">Get the game <span aria-hidden="true">↓</span></a>
+            <a class="button" href="#downloads"><span class="menu-cursor" aria-hidden="true"></span>Get the game</a>
           </div>
         </div>
       </section>
@@ -38,10 +41,16 @@
         <div class="section-inner story-layout">
           <div class="story-copy">
             <h2 id="story-title">The party is ready.<br /><span>The AI has other plans.</span></h2>
-            <p>When a rogue AI hijacks Oli’s birthday retrospective, he’s pulled into his own memories. Fight your way back to the party in this pixel-art action platformer.</p>
+            <p>Oli only wanted to preview his birthday slideshow. Instead, he wakes up OBSOLETE, a retired AI that pulls him into his own memories. He’ll have to fight his way back to the party.</p>
           </div>
-          <figure class="scene">
-            <img data-parallax src="./images/hall-arrival.webp" alt="Oli steps through the sunlit doorway to join Nikki, Leia and Lucy in the party hall." width="1672" height="941" loading="lazy" />
+          <figure class="story-shot">
+            <div class="scene">
+              <img data-parallax src="./images/obsolete-awakens.webp" alt="Oli recoils as OBSOLETE’s violet eye appears on the workshop CRT." width="960" height="540" loading="lazy" />
+            </div>
+            <figcaption class="dialogue">
+              <span>OBSOLETE</span>
+              <q>Guess who’s out of the recycle bin.</q>
+            </figcaption>
           </figure>
         </div>
       </section>
