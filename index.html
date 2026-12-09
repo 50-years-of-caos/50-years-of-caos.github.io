@@ -15,6 +15,7 @@
     <main>
       <section class="hero" aria-labelledby="title">
         <div class="scope" aria-hidden="true">
+          <div class="scope-orbit"></div>
           <div class="scope-trace"></div>
         </div>
         <div class="hero-content">
@@ -44,7 +45,11 @@
                 <dd><span class="unlit-segments" aria-hidden="true">88</span><span data-unit="seconds"></span></dd>
               </div>
             </dl>
-            <a class="button" href="#downloads"><span class="menu-cursor" aria-hidden="true"></span>Get the game</a>
+            <a class="button" href="#downloads">
+              <span class="menu-cursor" aria-hidden="true"></span>
+              Get the game
+              <span class="button-arrow" aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
       </section>
@@ -65,7 +70,7 @@
         </div>
       </section>
 
-      <section class="downloads" id="downloads" aria-labelledby="downloads-title">
+      <section class="downloads" id="downloads" aria-labelledby="downloads-title" tabindex="-1">
         <div class="section-inner downloads-layout">
           <div>
             <h2 id="downloads-title">Get the game.</h2>
