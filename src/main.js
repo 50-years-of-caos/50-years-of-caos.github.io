@@ -7,49 +7,106 @@ const EXPECTED_ASSETS = {
   pi5: "Oli-Batocera-Pi5.zip",
 };
 
-const formatBytes = (bytes) => `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+function startCountdown() {
+  const clock = document.querySelector("[data-countdown]");
+  const releaseAt = Date.parse(document.querySelector("#release-date").dateTime);
+  const fields = [...clock.querySelectorAll("[data-unit]")];
+  let timer;
+
+  function update() {
+    const remaining = Math.ceil((releaseAt - Date.now()) / 1000);
+    clock.hidden = remaining <= 0;
+    if (clock.hidden) {
+      clearInterval(timer);
+      return;
+    }
+
+    const values = [
+      Math.floor(remaining / 86400),
+      Math.floor(remaining / 3600) % 24,
+      Math.floor(remaining / 60) % 60,
+      remaining % 60,
+    ];
+    fields.forEach((field, index) => {
+      const value = String(values[index]).padStart(2, "0");
+      if (field.textContent !== value) field.textContent = value;
+    });
+  }
+
+  update();
+  if (!clock.hidden) timer = setInterval(update, 1000);
+}
+
+function startParallax() {
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const scenes = [...document.querySelectorAll("[data-parallax]")];
+  let frame;
+
+  function render() {
+    frame = undefined;
+    const viewport = window.innerHeight;
+    for (const image of scenes) {
+      const { top, height, bottom } = image.parentElement.getBoundingClientRect();
+      if (bottom <= 0 || top >= viewport) continue;
+      const progress = (viewport - top - height / 2) / (viewport + height);
+      image.parentElement.style.setProperty("--shift", `${(progress - 0.5) * height * 0.14}px`);
+    }
+  }
+
+  function schedule() {
+    if (frame === undefined) frame = requestAnimationFrame(render);
+  }
+
+  function configureMotion() {
+    if (motion.matches) {
+      removeEventListener("scroll", schedule);
+      removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+      frame = undefined;
+      scenes.forEach((image) => image.parentElement.style.removeProperty("--shift"));
+      return;
+    }
+
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    schedule();
+  }
+
+  motion.addEventListener("change", configureMotion);
+  configureMotion();
+}
 
 async function loadRelease() {
   try {
     const response = await fetch(RELEASE_API, { headers: { Accept: "application/vnd.github+json" } });
     if (!response.ok) return;
-    const release = await response.json();
-    document.querySelector("[data-release-name]").textContent = release.name || release.tag_name;
-    document.querySelector("[data-release-date]").textContent = new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(release.published_at));
-    document.querySelector("[data-release-notes]").href = release.html_url;
-    document.querySelector("[data-release-meta]").hidden = false;
 
+    const release = await response.json();
+    let available = false;
     for (const [platform, filename] of Object.entries(EXPECTED_ASSETS)) {
-      const asset = release.assets.find((item) => item.name === filename);
+      const asset = release.assets.find((item) => item.name === filename && item.state === "uploaded");
       if (!asset) continue;
-      const link = document.querySelector(`[data-download="${platform}"]`);
+
+      const row = document.querySelector(`[data-platform="${platform}"]`);
+      const link = row.querySelector("[data-download]");
       link.href = asset.browser_download_url;
-      link.removeAttribute("aria-disabled");
-      link.querySelector("span").textContent = "Download package";
-      link.querySelector("small").textContent = formatBytes(asset.size);
-      link.closest("[data-platform-card]").classList.add("is-available");
+      link.querySelector("[data-size]").textContent = `${(asset.size / 1024 / 1024).toFixed(1)} MB`;
+      row.querySelector("[data-pending]").hidden = true;
+      link.hidden = false;
+      available = true;
+    }
+
+    if (available) {
+      document.querySelector("[data-release-label]").textContent = release.name || release.tag_name;
+      const notes = document.querySelector("[data-release-notes]");
+      notes.href = release.html_url;
+      notes.hidden = false;
     }
   } catch (error) {
-    console.info("The public Mojo release is not available yet.", error);
+    console.info("Could not load the public Oli release.", error);
   }
 }
 
-const header = document.querySelector("[data-header]");
-addEventListener("scroll", () => header.classList.toggle("is-scrolled", scrollY > 24), { passive: true });
-document.querySelectorAll('.download-link[aria-disabled="true"]').forEach((link) => {
-  link.addEventListener("click", (event) => event.preventDefault());
-});
-
-const revealItems = document.querySelectorAll(".section-index, .intro-copy, .intro-art, .world-card, .gameplay-pill, .finale-copy, .download-card");
-if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
-  revealItems.forEach((item) => item.classList.add("is-visible"));
-} else {
-  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add("is-visible");
-    observer.unobserve(entry.target);
-  }), { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
-  revealItems.forEach((item) => observer.observe(item));
-}
-
+startCountdown();
+startParallax();
 loadRelease();

@@ -1,12 +1,11 @@
 # Image sources
 
-The page reuses art created for the game. These are copies so the site remains buildable as an independent repository.
+The website uses copies of original art from the game. Each image was encoded as WebP at its original dimensions. The logo preserves transparency.
 
 | Website file | Source in `mojo-50-years-of-caos` | Use |
 | --- | --- | --- |
-| `public/images/mojo-logo.png` | `assets/runtime/interface/title-logo.png` | Branding |
-| `public/images/workshop-gameplay.png` | `assets/runtime/workshop/title_gameplay.png` | Hero and gameplay preview |
-| `public/images/memory-workshop.png` | `assets/runtime/cutscenes/opening/memory-workshop.png` | Story section |
-| `public/images/party-return.png` | `assets/runtime/cutscenes/party/workshop-return.png` | Campaign finale section |
+| `public/images/mojo-logo.webp` | `assets/runtime/interface/title-logo.png` | Game logo |
+| `public/images/archive-contact.webp` | `assets/runtime/cutscenes/opening/archive-contact.png` | Illustrated opening and social preview |
+| `public/images/candles-ready.webp` | `assets/runtime/cutscenes/party/candles_ready.png` | Illustrated birthday scene |
 
-All four are original/generated project art. No third-party fonts, screenshots or photographs were copied into this website.
+The game repository’s `THIRD_PARTY_ASSETS.md` records the original ImageGen artwork in the title, CHAOS Assist, and cutscene sections.

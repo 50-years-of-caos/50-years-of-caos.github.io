@@ -3,100 +3,89 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101018" />
-    <meta name="description" content="Oli — 50 Years of Chaos is a pixel-art action platformer about a birthday, a corrupted AI, and five decades of memories. Coming December 11, 2026." />
+    <meta name="theme-color" content="#23101f" />
+    <meta name="description" content="Oli — 50 Years of Chaos. A pixel-art action platformer about a birthday derailed by a rogue AI." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Oli — 50 Years of Chaos" />
-    <meta property="og:description" content="A birthday gift, fifty years in the making. Coming December 11, 2026." />
-    <meta property="og:image" content="./images/workshop-gameplay.png" />
+    <meta property="og:description" content="The party is ready. The AI has other plans. Coming December 11, 2026." />
+    <meta property="og:image" content="https://romajs.github.io/mojo-50-years-of-caos-site/images/archive-contact.webp" />
     <title>Oli — 50 Years of Chaos</title>
-    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   </head>
   <body>
-    <header class="site-header" data-header>
-      <a class="wordmark" href="#top" aria-label="Oli — 50 Years of Chaos home">
-        <span class="wordmark-mark">O<span>50</span></span>
-        <span class="wordmark-name">A GAME BY ROMA JS</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#story">The story</a>
-        <a href="#worlds">The worlds</a>
-        <a class="nav-cta" href="#downloads">Get the game <span aria-hidden="true">↘</span></a>
-      </nav>
-    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-content">
+          <h1 id="title" class="hero-title">
+            <img src="./images/mojo-logo.webp" alt="Oli — 50 Years of Chaos" width="1774" height="887" fetchpriority="high" />
+          </h1>
 
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-art" aria-hidden="true"></div>
-        <div class="hero-scanlines" aria-hidden="true"></div>
-        <div class="hero-inner">
-          <p class="eyebrow"><span class="live-dot"></span> A birthday mission, fifty years in the making</p>
-          <h1 id="hero-title"><img src="./images/mojo-logo.png" alt="50 Years of Chaos" /></h1>
-          <p class="hero-copy">One birthday. Five decades of memories. One very outdated AI with a very bad plan.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#downloads">Get the game <span aria-hidden="true">↓</span></a>
-            <a class="button button-quiet" href="#story">Enter the story <span aria-hidden="true">↘</span></a>
+          <div class="launch">
+            <p class="release-date">
+              <time id="release-date" datetime="2026-12-11T00:00:00-03:00">December 11, 2026</time>
+            </p>
+            <dl class="countdown" data-countdown aria-label="Time until release" hidden>
+              <div><dt>Days</dt><dd data-unit="days"></dd></div>
+              <div><dt>Hours</dt><dd data-unit="hours"></dd></div>
+              <div><dt>Minutes</dt><dd data-unit="minutes"></dd></div>
+              <div><dt>Seconds</dt><dd data-unit="seconds"></dd></div>
+            </dl>
+            <a class="button" href="#downloads">Get the game <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="release-stamp"><span>PC · MAC · BATOCERA</span><strong>DEC 11 <i>2026</i></strong></div>
         </div>
-        <a class="scroll-cue" href="#story"><span>Scroll to enter</span><b aria-hidden="true">↓</b></a>
       </section>
 
-      <section class="intro section" id="story" aria-labelledby="story-title">
-        <div class="section-index"><span>01</span><span>THE BRIEFING</span></div>
-        <div class="intro-copy">
-          <p class="eyebrow">A present gone sideways</p>
-          <h2 id="story-title">The party is ready.<br /><em>The AI has other plans.</em></h2>
-          <p>On the day of Oli’s 50th birthday, a corrupted assistant pulls him into a terminal and rewrites the celebration as a series of playable memories. Now an engineer turned improvised agent has to fight through a hacked past, shut down the machine, and make it back to the cake.</p>
-          <p class="intro-note"><span aria-hidden="true">✳</span> A personal, playable birthday gift from Romualdo to Oli.</p>
+      <section class="story" aria-labelledby="story-title">
+        <div class="section-inner story-layout">
+          <div class="story-copy">
+            <h2 id="story-title">The party is ready. <em>The AI has other plans.</em></h2>
+            <p>When a rogue AI hijacks Oli’s birthday retrospective, he’s pulled into his own memories. Fight your way back to the party in this pixel-art action platformer.</p>
+          </div>
+          <figure class="story-frame">
+            <div class="scene">
+              <img data-parallax src="./images/archive-contact.webp" alt="A purple energy surge pulls Oli toward his workshop terminal." width="960" height="540" loading="lazy" />
+            </div>
+          </figure>
         </div>
-        <figure class="intro-art">
-          <img src="./images/memory-workshop.png" alt="A memory of Oli’s workshop, rendered in pixel art" loading="lazy" />
-          <figcaption><span>MEMORY_001</span><span>THE WORKSHOP</span></figcaption>
-        </figure>
       </section>
 
-      <section class="feature-banner" aria-label="Gameplay preview">
-        <img src="./images/workshop-gameplay.png" alt="Oli faces a rogue machine in the workshop stage" loading="lazy" />
-        <div class="feature-banner-caption"><span>FIELD NOTES · MADE IN GERMANY</span><span>GAMEPLAY CAPTURE</span></div>
-        <div class="feature-banner-title"><span>Not your average</span><strong>birthday party.</strong></div>
-      </section>
-
-      <section class="worlds section" id="worlds" aria-labelledby="worlds-title">
-        <div class="section-index"><span>02</span><span>THE CAMPAIGN</span></div>
-        <div class="worlds-heading">
-          <div><p class="eyebrow">Five memories. One way home.</p><h2 id="worlds-title">A past worth<br /><em>fighting for.</em></h2></div>
-          <p>Run, jump, dodge and hack your way through a retro-futurist retelling of five decades. Learn each world’s rules, read the enemy’s signals, then find your opening.</p>
+      <section class="downloads" id="downloads" aria-labelledby="downloads-title">
+        <div class="section-inner downloads-layout">
+          <div>
+            <h2 id="downloads-title">Get the game.</h2>
+            <p data-release-label>Downloads open as builds become available.</p>
+            <a class="release-notes" data-release-notes hidden>Release notes ↗</a>
+          </div>
+          <ul class="platforms">
+            <li data-platform="macos">
+              <div><strong>macOS</strong><span>Apple Silicon / Intel</span></div>
+              <span class="platform-status" data-pending>Coming soon</span>
+              <a class="platform-download" data-download hidden aria-label="Download for macOS">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
+            </li>
+            <li data-platform="batocera">
+              <div><strong>Batocera</strong><span>PC · x86-64</span></div>
+              <span class="platform-status" data-pending>Coming soon</span>
+              <a class="platform-download" data-download hidden aria-label="Download for Batocera PC">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
+            </li>
+            <li data-platform="pi5">
+              <div><strong>Batocera</strong><span>Raspberry Pi 5 · ARM64</span></div>
+              <span class="platform-status" data-pending>Coming soon</span>
+              <a class="platform-download" data-download hidden aria-label="Download for Batocera on Raspberry Pi 5">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
+            </li>
+          </ul>
         </div>
-        <div class="world-grid">
-          <article class="world-card world-card-one"><span class="world-number">01</span><span class="world-label">THE WORKSHOP</span><h3>Made in<br />Germany</h3><p>Where it all started — and where the system first went wrong.</p><span class="world-mark" aria-hidden="true">⌁</span></article>
-          <article class="world-card world-card-two"><span class="world-number">02</span><span class="world-label">THE STAGE</span><h3>Heavy Metal<br />Madness</h3><p>Take the beat back from a very loud machine.</p><span class="world-mark" aria-hidden="true">♫</span></article>
-          <article class="world-card world-card-three"><span class="world-number">03</span><span class="world-label">THE CITY</span><h3>Brazil.exe</h3><p>Glitching rooftops, rogue signals, no easy route.</p><span class="world-mark" aria-hidden="true">⌁</span></article>
-          <article class="world-card world-card-four"><span class="world-number">04</span><span class="world-label">THE MARKET</span><h3>Crypto<br />Mines</h3><p>Keep your shield up. The market is hostile.</p><span class="world-mark" aria-hidden="true">₿</span></article>
-          <article class="world-card world-card-five"><span class="world-number">05</span><span class="world-label">THE CORE</span><h3>Artificial<br />Idiocracy</h3><p>Meet the intelligence behind this birthday disaster.</p><span class="world-mark" aria-hidden="true">◉</span></article>
-        </div>
-        <div class="gameplay-pill"><span class="pill-icon">▶</span><span><strong>Classic action platforming</strong><small>Five powers · boss encounters · optional detours · a party to get back to</small></span></div>
       </section>
 
       <section class="finale" aria-labelledby="finale-title">
-        <div class="finale-image"><img src="./images/party-return.png" alt="A warm workshop scene after the mission" loading="lazy" /></div>
-        <div class="finale-copy"><p class="eyebrow">THE LAST MISSION</p><h2 id="finale-title">The cake<br />is waiting.</h2><p>Beat the machine. Restore the present. Make it back before the candles go out.</p><a href="#downloads" class="text-link">Save your place <span aria-hidden="true">↓</span></a></div>
-      </section>
-
-      <section class="downloads section" id="downloads" aria-labelledby="downloads-title">
-        <div class="section-index"><span>03</span><span>THE DROP</span></div>
-        <div class="downloads-heading"><div><p class="eyebrow">Your next mission starts here</p><h2 id="downloads-title">Pick your<br /><em>platform.</em></h2></div><p>Oli’s birthday adventure arrives December 11, 2026. Choose your platform below; downloads will appear here when the release is ready.</p></div>
-        <div class="release-status" data-release-meta hidden role="status" aria-live="polite"><span class="live-dot"></span><strong data-release-name>Latest release</strong><span data-release-date></span><a data-release-notes href="https://github.com/romajs/game-downloads/releases">Release notes ↗</a></div>
-        <div class="download-grid">
-          <article class="download-card" data-platform-card="macos"><span class="platform-icon">⌘</span><span class="platform-status">UNIVERSAL BUILD</span><h3>macOS</h3><p>Apple Silicon &amp; Intel · ZIP</p><a class="download-link" data-download="macos" href="#downloads" aria-disabled="true"><span>Available on release day</span><small data-download-size>Coming soon</small></a></article>
-          <article class="download-card" data-platform-card="batocera"><span class="platform-icon">▣</span><span class="platform-status">PC · x86_64</span><h3>Batocera</h3><p>Install in the Ports menu · ZIP</p><a class="download-link" data-download="batocera" href="#downloads" aria-disabled="true"><span>Available on release day</span><small data-download-size>Coming soon</small></a></article>
-          <article class="download-card" data-platform-card="pi5"><span class="platform-icon">◉</span><span class="platform-status">RASPBERRY PI 5</span><h3>Batocera Pi 5</h3><p>ARM64 port · ZIP</p><a class="download-link" data-download="pi5" href="#downloads" aria-disabled="true"><span>Available on release day</span><small data-download-size>Coming soon</small></a></article>
+        <div class="section-inner">
+          <h2 id="finale-title">The cake is waiting.</h2>
+          <figure class="scene cake-frame">
+            <img data-parallax src="./images/candles-ready.webp" alt="Oli leans toward a birthday cake with five lit candles as the guests cheer." width="879" height="435" loading="lazy" />
+          </figure>
         </div>
-        <p class="download-footnote">Each package will include its version and checksum. More platforms may follow after testing.</p>
       </section>
     </main>
 
-    <footer class="site-footer"><a class="footer-brand" href="#top"><img src="./images/mojo-logo.png" alt="50 Years of Chaos" loading="lazy" /></a><p>Made with love, pixels, and a suspicious amount of cake.</p><div><a href="https://github.com/romajs/mojo-50-years-of-caos">The game project ↗</a><span>© 2026 ROMA JS</span></div></footer>
+    <footer>© 2026 Roma JS Game Studios</footer>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
