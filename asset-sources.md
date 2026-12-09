@@ -1,12 +1,14 @@
 # Asset sources
 
-The website uses original game art encoded as WebP. The studio logo was scaled to 480 px wide. Both logos preserve transparency.
+The website uses original game art. The main WebP logos preserve transparency.
 
 | Website file | Source in `mojo-50-years-of-caos` | Use |
 | --- | --- | --- |
 | `public/images/mojo-logo.webp` | `assets/runtime/interface/title-logo.png` | Game logo |
 | `public/images/mojo-console.webp` | `assets/runtime/interface/mojo-console-ident.png` | Revised MOJO logo from the first boot card (09 Dec 2026), encoded as transparent WebP at 480 × 85. Source SHA-256 `40f36e9bf942482f12f186bcaa890814d4a390734b26894a56b7c3195b3f9961`. |
-| `public/images/memory-workshop.webp` | `assets/runtime/cutscenes/opening/memory-workshop.png` | Portal illustration and social preview. The PNG was pixel identical to the supplied reference and encoded at its original size. |
+| `public/images/share-50.jpg` | `assets/runtime/interface/title-logo.png` | The original “50” and its oscilloscope isolated on a dark 1200 × 630 sharing card. |
+| `public/favicon.png`, `public/favicon.ico` | `assets/runtime/interface/title-logo.png` | The same “50” mark on a square tile, exported at 96 px and in an ICO with 16, 32, and 48 px sizes. |
+| `public/images/memory-workshop.webp` | `assets/runtime/cutscenes/opening/memory-workshop.png` | Portal illustration. The PNG was pixel identical to the supplied reference and encoded at its original size. |
 | `public/images/workshop-return.webp` | `assets/runtime/cutscenes/party/workshop-return.png` | Restored workshop, also used in the first site revision |
 | `public/images/roma-js-studio.webp` | `assets/runtime/interface/roma-js-studio-ident.png` | Compact footer version of the original studio ident |
 
