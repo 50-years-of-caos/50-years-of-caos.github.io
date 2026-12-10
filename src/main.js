@@ -63,11 +63,11 @@ function startParallax() {
   function render() {
     frame = undefined;
     const viewport = window.innerHeight;
-    for (const image of scenes) {
-      const { top, height, bottom } = image.parentElement.getBoundingClientRect();
+    for (const scene of scenes) {
+      const { top, height, bottom } = scene.parentElement.getBoundingClientRect();
       if (bottom <= 0 || top >= viewport) continue;
       const progress = (viewport - top - height / 2) / (viewport + height);
-      image.parentElement.style.setProperty("--shift", `${(progress - 0.5) * height * 0.14}px`);
+      scene.parentElement.style.setProperty("--shift", `${(progress - 0.5) * height * 0.14}px`);
     }
   }
 
@@ -81,7 +81,7 @@ function startParallax() {
       removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
       frame = undefined;
-      scenes.forEach((image) => image.parentElement.style.removeProperty("--shift"));
+      scenes.forEach((scene) => scene.parentElement.style.removeProperty("--shift"));
       return;
     }
 

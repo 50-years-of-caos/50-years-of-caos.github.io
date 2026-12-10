@@ -34,4 +34,4 @@ The existing game packaging commands produce the macOS and Pi 5 ZIPs. Build/dist
 
 The Actions workflow deploys `dist` on every push to `main`. The site is served at the root of `https://50-years-of-caos.github.io/` from the organization’s `50-years-of-caos.github.io` repository.
 
-The images in `public/images/` are original game assets copied from the Mojo project. `asset-sources.md` records their source paths.
+The images in `public/images/` include original game assets and landing page illustrations based on them. `asset-sources.md` records their sources.

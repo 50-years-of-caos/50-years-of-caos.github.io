@@ -406,13 +406,25 @@ h2 {
   box-shadow: 0 0 0 1px var(--rule);
 }
 
-.scene img {
+.cake-scene {
   position: absolute;
   inset: -8% 0;
-  width: 100%;
-  height: 116%;
-  object-fit: cover;
   transform: translateY(var(--shift, 0px));
+}
+
+.cake-scene-room {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cake-scene-sprite {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  width: 27%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0.35rem 0.35rem #120810a6);
 }
 
 .downloads {
@@ -746,7 +758,7 @@ h2 {
   html { scroll-behavior: auto; }
   .hero-title, .scope-trace-loop { animation: none; }
   .hero-title::after { display: none; }
-  .scene img { transform: none; }
+  .cake-scene { transform: none; }
   .button, .button-arrow, .story-shot, .story-art, .platforms li, .platform-icon,
   .platform-download, .finale .scene, .console-mark { transition: none; }
   .button:hover .button-arrow { transform: none; }
