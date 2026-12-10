@@ -1,6 +1,6 @@
 # Oli — 50 Years of Chaos website
 
-Independent GitHub Pages landing page for the game. The static Vite site displays an animated title, a launch countdown, and two illustrated scenes from Oli.
+Independent GitHub Pages landing page for the game. The static Vite site displays an animated title, a launch countdown, and three illustrated scenes from Oli.
 
 ## Local development
 

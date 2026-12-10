@@ -67,7 +67,7 @@ function startParallax() {
       const { top, height, bottom } = scene.parentElement.getBoundingClientRect();
       if (bottom <= 0 || top >= viewport) continue;
       const progress = (viewport - top - height / 2) / (viewport + height);
-      scene.parentElement.style.setProperty("--shift", `${(progress - 0.5) * height * 0.14}px`);
+      scene.parentElement.style.setProperty("--shift", `${(progress - 0.5) * height * 0.10}px`);
     }
   }
 
