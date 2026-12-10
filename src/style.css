@@ -498,11 +498,17 @@ h2 {
   object-fit: cover;
 }
 
-.scene-art[data-parallax] {
+.cake-scene {
   position: absolute;
-  inset: -5% 0;
-  height: 110%;
+  inset: -5%;
   transform: translateY(var(--shift, 0px));
+}
+
+.cake-flames {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
 }
 
 .downloads {
@@ -777,6 +783,52 @@ h2 {
     from { opacity: 0; transform: translateY(1rem); }
     to { opacity: 1; transform: translateY(0); }
   }
+
+  .cake-flames span {
+    position: absolute;
+    top: 40.9%;
+    left: var(--wick);
+    width: 1.7%;
+    height: 5.4%;
+    transform: translate(-50%, -100%);
+  }
+
+  .cake-flames span::before,
+  .cake-flames span::after {
+    content: "";
+    position: absolute;
+    transform-origin: 50% 95%;
+  }
+
+  .cake-flames span::before {
+    inset: -28% -110% -24%;
+    background: radial-gradient(ellipse, #ffb15567, #ff7a2528 39%, transparent 72%);
+    animation: candle-glow var(--cycle) ease-in-out var(--phase) infinite;
+  }
+
+  .cake-flames span::after {
+    inset: 0 7% 0;
+    background: radial-gradient(ellipse at 50% 72%, #fffbd5 12%, #ffd878 44%, #ff831d 75%);
+    clip-path: polygon(52% 0, 65% 22%, 67% 38%, 86% 57%, 88% 76%, 74% 93%,
+      54% 100%, 30% 96%, 15% 82%, 17% 62%, 34% 43%, 42% 24%);
+    animation: candle-flicker var(--cycle) ease-in-out var(--phase) infinite;
+  }
+
+  @keyframes candle-flicker {
+    0%, 100% { opacity: 0.42; transform: skewX(-6deg) scale(0.88, 0.97); }
+    20% { opacity: 0.75; transform: skewX(7deg) scale(0.94, 1.12); }
+    44% { opacity: 0.36; transform: skewX(1deg) scale(0.83, 0.86); }
+    63% { opacity: 0.7; transform: skewX(-8deg) scale(1, 1.07); }
+    83% { opacity: 0.53; transform: skewX(5deg) scale(0.9, 0.96); }
+  }
+
+  @keyframes candle-glow {
+    0%, 100% { opacity: 0.42; transform: scale(0.9); }
+    20% { opacity: 0.8; transform: scale(1.08); }
+    44% { opacity: 0.36; transform: scale(0.88); }
+    63% { opacity: 0.72; transform: scale(1.04); }
+    83% { opacity: 0.51; transform: scale(0.95); }
+  }
 }
 
 @media (max-width: 48rem) {
@@ -814,7 +866,7 @@ h2 {
   html { scroll-behavior: auto; }
   .hero-title, .scope-trace-loop { animation: none; }
   .hero-title::after { display: none; }
-  .scene-art[data-parallax] { transform: none; }
+  .cake-scene { transform: none; }
   .button, .button-arrow, .story-shot, .story-art, .mission-tabs button, .platforms li, .platform-icon,
   .platform-download, .scene, .console-mark { transition: none; }
   .button:hover .button-arrow { transform: none; }
