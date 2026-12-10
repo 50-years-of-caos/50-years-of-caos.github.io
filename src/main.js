@@ -39,6 +39,53 @@ function startCountdown() {
   if (!clock.hidden) timer = setInterval(update, 1000);
 }
 
+function startMissionGallery() {
+  const gallery = document.querySelector("[data-mission-gallery]");
+  if (!gallery) return;
+
+  const tablist = gallery.querySelector('[role="tablist"]');
+  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+
+  function select(index) {
+    tabs.forEach((tab, position) => {
+      const active = position === index;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[position].hidden = !active;
+    });
+  }
+
+  tabs.forEach((tab, index) => {
+    const panel = panels[index];
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
+    tab.addEventListener("click", () => select(index));
+  });
+
+  tablist.addEventListener("keydown", (event) => {
+    const index = tabs.indexOf(event.target);
+    if (index < 0) return;
+
+    let next;
+    switch (event.key) {
+      case "ArrowLeft": next = (index - 1 + tabs.length) % tabs.length; break;
+      case "ArrowRight": next = (index + 1) % tabs.length; break;
+      case "Home": next = 0; break;
+      case "End": next = tabs.length - 1; break;
+      default: return;
+    }
+
+    event.preventDefault();
+    select(next);
+    tabs[next].focus();
+  });
+
+  select(0);
+  tablist.hidden = false;
+}
+
 function startScrollReveals() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
 
@@ -125,6 +172,7 @@ async function loadRelease() {
   }
 }
 
+startMissionGallery();
 startCountdown();
 startScrollReveals();
 startParallax();

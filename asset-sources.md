@@ -9,13 +9,25 @@ The website uses original game art and illustrations generated from it. The main
 | `public/images/share-logo-full.jpg` | Full 50 Years of Chaos logo supplied by the author, corresponding to `assets/runtime/interface/title-logo.png` | The complete title mark centered on a dark 1200 × 630 sharing card. |
 | `public/favicon.png`, `public/favicon.ico` | `assets/runtime/interface/title-logo.png` | The isolated “50” mark on a square tile, exported at 96 px and in an ICO with 16, 32, and 48 px sizes. |
 | `public/images/obsolete-red-eye.webp` | OpenAI ImageGen with `assets/runtime/cutscenes/party/core_shutdown.png` and `assets/runtime/cutscenes/opening/obsolete-alert.png` | Story illustration with the original OBSOLETE core. Generated PNG SHA-256 `f673e6d12c3fa19c2d0c036a5ed531dd6208cccfae068378b4c5f8e6b80f33a6`. |
-| `public/images/rooftop-kick.webp` | OpenAI ImageGen with the kick and drone sprites in `assets/runtime/brazil/`, the Brazil rooftop environment study and `obsolete-alert.png` | Action illustration of the in-game capoeira kick. Generated PNG SHA-256 `62dfe6e1161079a754c588ff2ac1d01c23ec2d8f570d19d0081455d978369899`. |
+| `public/images/rooftop-kick.webp` | OpenAI ImageGen with the kick and drone sprites in `assets/runtime/brazil/`, the Brazil rooftop environment study and `obsolete-alert.png` | Previous action illustration of the in-game capoeira kick. Generated PNG SHA-256 `62dfe6e1161079a754c588ff2ac1d01c23ec2d8f570d19d0081455d978369899`. |
 | `public/images/cake-test-chamber.webp` | OpenAI ImageGen with `assets/runtime/party/cake_vanilla_lit.png` and `assets/runtime/cutscenes/party/core_shutdown.png` | The game's vanilla cake design and five candles in a new automated birthday setup inside the observatory. Generated PNG SHA-256 `b457af9f36e0093757ee1c67dd57bebaa7c9e6b5a6cb322d6bba0a927199e460`. |
 | `public/images/memory-workshop.webp` | `assets/runtime/cutscenes/opening/memory-workshop.png` | Portal illustration from the previous site revision. The PNG was pixel identical to the supplied reference and encoded at its original size. |
 | `public/images/workshop-return.webp` | `assets/runtime/cutscenes/party/workshop-return.png` | Restored workshop from the previous site revision |
 | `public/images/roma-js-studio.webp` | `assets/runtime/interface/roma-js-studio-ident.png` | Compact footer version of the original studio ident |
 
 The game repository’s `THIRD_PARTY_ASSETS.md` records the ImageGen artwork in the title, cutscene, and studio ident sections.
+
+## Campaign gallery
+
+The five OpenAI ImageGen illustrations were selected from the landing page review. Each PNG was encoded as a 1088 × 612 scene and a 240 × 135 thumbnail in `public/images/missions/`.
+
+| Name | Original game references used for generation | Selected PNG SHA-256 |
+| --- | --- | --- |
+| `workshop` | Workshop relay illustration revised using `assets/generated/concepts/made-in-germany-blue-screen-of-death-sprite-study.png` | `c13397ac329e5f0e24dd8076883dc107503005ed198cb3c2d6a70d2997476b21` |
+| `metal` | Soundcheck illustration revised using `assets/runtime/metal/boss_idle.png` and `boss_attack.png` | `17178d64a4defb8857d30241dfbffbbff1d376a92d49ef13085b2794388eeb32` |
+| `brazil` | `assets/runtime/brazil/boss_attack.png`, `boss_open.png`, `kick.png` and the relay-discovery cutscene for Oli | `ba3d4f1a1525c128da7f42f1d62c383151c8bfb04cc63b5722c29f11d0fb89fc` |
+| `mines` | `assets/runtime/mines/boss_idle.png`, the Crypto Mines environment sprite study and the relay-discovery cutscene. This is the selected front-facing pose. | `183d2eabffde64553e071555f90744bc0bf143239d19e9a55afb96986e741acf` |
+| `core` | `assets/runtime/cutscenes/party/core_shutdown.png`, the `assets/runtime/core/ready.png` player sprite and the relay-discovery cutscene | `80407172e30f2f17d586da276c6a84920614e423d50d1d30c5aa788e7a0223de` |
 
 ## Landing page illustration prompts
 

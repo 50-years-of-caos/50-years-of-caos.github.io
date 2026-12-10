@@ -81,15 +81,83 @@
         </div>
       </section>
 
-      <section class="mission" aria-labelledby="mission-title">
-        <div class="section-inner mission-layout">
-          <div class="mission-copy">
-            <h2 id="mission-title" data-reveal>Fight through your memories.</h2>
-            <p data-reveal>Hack workshop machinery, time your hits at a metal soundcheck and capoeira-kick across rooftops in a pixel-art action platformer.</p>
+      <section class="mission" id="missions" aria-labelledby="mission-title">
+        <div class="section-inner">
+          <h2 id="mission-title" data-reveal>Fight through your memories.</h2>
+          <div class="mission-gallery" data-mission-gallery data-reveal>
+            <div class="mission-tabs" role="tablist" aria-label="Campaign stages" hidden>
+              <button id="tab-workshop" type="button" role="tab" aria-controls="stage-workshop">
+                <img src="./images/missions/workshop-thumb.webp" alt="" width="240" height="135" loading="lazy" />
+                <span>Workshop</span>
+              </button>
+              <button id="tab-stage" type="button" role="tab" aria-controls="stage-metal">
+                <img src="./images/missions/metal-thumb.webp" alt="" width="240" height="135" loading="lazy" />
+                <span>Stage</span>
+              </button>
+              <button id="tab-brazil" type="button" role="tab" aria-controls="stage-brazil">
+                <img src="./images/missions/brazil-thumb.webp" alt="" width="240" height="135" loading="lazy" />
+                <span>Brazil</span>
+              </button>
+              <button id="tab-mines" type="button" role="tab" aria-controls="stage-mines">
+                <img src="./images/missions/mines-thumb.webp" alt="" width="240" height="135" loading="lazy" />
+                <span>Mines</span>
+              </button>
+              <button id="tab-core" type="button" role="tab" aria-controls="stage-core">
+                <img src="./images/missions/core-thumb.webp" alt="" width="240" height="135" loading="lazy" />
+                <span>The Core</span>
+              </button>
+            </div>
+            <article class="mission-panel" id="stage-workshop">
+              <figure class="scene">
+                <img class="scene-art" src="./images/missions/workshop.webp" alt="Oli activates a relay and the rising workshop door reveals the Blue Screen of Death." width="1088" height="612" loading="lazy" />
+              </figure>
+              <div class="mission-copy">
+                <p class="mission-stage">Made in Germany</p>
+                <h3>Hack your way home.</h3>
+                <p>Match the pulse, hack the relay, and slip past OBSOLETE’s machines on your way back to the party.</p>
+              </div>
+            </article>
+            <article class="mission-panel" id="stage-metal">
+              <figure class="scene">
+                <img class="scene-art" src="./images/missions/metal.webp" alt="Metal Overlord faces Oli across the stage as a sound wave passes above Oli’s cover." width="1088" height="612" loading="lazy" />
+              </figure>
+              <div class="mission-copy">
+                <p class="mission-stage">Heavy Metal Madness</p>
+                <h3>The soundcheck hits back.</h3>
+                <p>Dodge the pyrotechnics, fire up a Power Chord, and hit back when the speakers go quiet.</p>
+              </div>
+            </article>
+            <article class="mission-panel" id="stage-brazil">
+              <figure class="scene">
+                <img class="scene-art" src="./images/missions/brazil.webp" alt="Oli launches a flying kick at the Scrap Thrush above the terracotta rooftops." width="1088" height="612" loading="lazy" />
+              </figure>
+              <div class="mission-copy">
+                <p class="mission-stage">Brazil.exe Has Stopped Working</p>
+                <h3>Bora. Watch the skies.</h3>
+                <p>Leap between terracotta rooftops and time a flying capoeira kick to intercept the Scrap Thrush as it dives.</p>
+              </div>
+            </article>
+            <article class="mission-panel" id="stage-mines">
+              <figure class="scene">
+                <img class="scene-art" src="./images/missions/mines.webp" alt="Oli raises a pulse shield against a blast while the mechanical Bear Market emerges beside a mine cart." width="1088" height="612" loading="lazy" />
+              </figure>
+              <div class="mission-copy">
+                <p class="mission-stage">The Crypto Mines</p>
+                <h3>The market bites.</h3>
+                <p>Block incoming fire with a pulse shield, roll past a mechanical bear, and fight your way out of the Crypto Mines.</p>
+              </div>
+            </article>
+            <article class="mission-panel" id="stage-core">
+              <figure class="scene">
+                <img class="scene-art" src="./images/missions/core.webp" alt="Oli jumps a magenta discharge sweeping the floor below OBSOLETE’s core." width="1088" height="612" loading="lazy" />
+              </figure>
+              <div class="mission-copy">
+                <p class="mission-stage">The Artificial Idiocracy</p>
+                <h3>Pull the plug.</h3>
+                <p>Break both nodes, jump the floor sweep, and strike when OBSOLETE’s core opens. One last fight before the party.</p>
+              </div>
+            </article>
           </div>
-          <figure class="scene" data-reveal>
-            <img class="scene-art" src="./images/rooftop-kick.webp" alt="Oli kicks a courier drone in midair above terracotta roofs at sunset." width="960" height="540" loading="lazy" />
-          </figure>
         </div>
       </section>
 
