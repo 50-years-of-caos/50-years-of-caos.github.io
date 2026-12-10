@@ -39,6 +39,22 @@ function startCountdown() {
   if (!clock.hidden) timer = setInterval(update, 1000);
 }
 
+function startScrollReveals() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-entering");
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px 24px" });
+
+  for (const element of document.querySelectorAll("[data-reveal]")) {
+    if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
+  }
+}
+
 function startParallax() {
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const scenes = [...document.querySelectorAll("[data-parallax]")];
@@ -110,5 +126,6 @@ async function loadRelease() {
 }
 
 startCountdown();
+startScrollReveals();
 startParallax();
 loadRelease();
