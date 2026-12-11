@@ -78,8 +78,8 @@ The station uses music from the public game and the verified recording of Jail B
 
 ## Cutscene recordings
 
-The opening, ending, and opening poster were captured from birthday edition
-revision `c9de2b8` at 720p and 60 fps. The site opening uses the audio cues
-bundled with the browser build. The site hosts the recordings and their
-audio credits under `/videos/`. The release hashes are pinned in
-`scripts/cutscenes.sha256`.
+The opening is a 720p, 60 fps capture of birthday Web revision `a03f167`,
+including its original Dr. Evil and Austin audio cues. The approved ending
+and opening poster are from revision `c9de2b8`. The recordings and their audio
+credits are served under `/media/cutscenes/` and shown in the landing’s
+Cutscenes section after launch. See `scripts/cutscenes.sha256` for their hashes.

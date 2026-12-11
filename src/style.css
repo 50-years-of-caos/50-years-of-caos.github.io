@@ -1120,18 +1120,33 @@ h2 {
   text-underline-offset: 0.24em;
 }
 
-.video-page {
-  width: min(100% - 2 * var(--gutter), 65rem);
-  margin: 0 auto;
-  padding-block: clamp(2rem, 6vw, 5rem);
-  display: grid;
-  gap: clamp(1.5rem, 4vw, 3rem);
+.cutscenes {
+  padding-block: clamp(2.75rem, 7vw, 6rem);
+  border-block: 1px solid var(--rule);
+  background: linear-gradient(150deg, #211932, var(--ink) 72%);
 }
 
-.video-header h1 {
-  margin-top: 0.45rem;
-  font-size: clamp(3rem, 7vw, 5.5rem);
-  line-height: 1;
+.cutscenes-layout {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.cutscene-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: clamp(8rem, 19vw, 12rem);
+  padding: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: #161225;
+  color: var(--muted);
+  text-align: center;
+}
+
+.cutscene-players {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 65rem;
 }
 
 .video-scene {
@@ -1139,7 +1154,8 @@ h2 {
   gap: 0.55rem;
 }
 
-.video-scene h2, .video-spoiler summary {
+.video-scene h3, .video-spoiler summary {
+  margin: 0;
   font-size: clamp(1.55rem, 3.5vw, 2.45rem);
 }
 

@@ -64,10 +64,10 @@
 
           <div class="launch">
             <p class="release-date">
-              <time id="release-date" datetime="2026-12-12T16:00:00-03:00">December 12, 2026 · 16:00 Brasília</time>
+              <time id="release-date" datetime="2026-12-12T16:00:00-03:00">December 12, 2026 · 16:00 São Paulo</time>
             </p>
             <div class="launch-actions">
-              <a class="button" href="/play/" data-play hidden>
+              <a class="button" href="/play/">
                 <span class="menu-cursor" aria-hidden="true"></span>
                 Play in browser
                 <span class="button-arrow" aria-hidden="true">→</span>
@@ -96,7 +96,7 @@
                 <dd><span class="unlit-segments" aria-hidden="true">88</span><span data-unit="seconds"></span></dd>
               </div>
             </dl>
-            <a class="video-link" href="/videos/">Watch the cutscenes <span aria-hidden="true">→</span></a>
+            <a class="video-link" href="#cutscenes">Cutscenes <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
@@ -215,11 +215,36 @@
         </div>
       </section>
 
+      <section class="cutscenes" id="cutscenes" aria-labelledby="cutscenes-title">
+        <div class="section-inner cutscenes-layout">
+          <h2 id="cutscenes-title" data-reveal>Cutscenes</h2>
+          <p class="cutscene-placeholder" data-cutscene-placeholder>The opening and ending unlock when the countdown ends.</p>
+          <div class="cutscene-players" data-cutscene-players hidden></div>
+          <template data-cutscene-template>
+            <article class="video-scene" aria-labelledby="opening">
+              <h3 id="opening">The opening</h3>
+              <video controls playsinline preload="none" poster="/media/cutscenes/opening-cover.webp" width="1280" height="720" aria-labelledby="opening">
+                <source src="/media/cutscenes/50-years-of-chaos-abertura.mp4" type="video/mp4" />
+                <a href="/media/cutscenes/50-years-of-chaos-abertura.mp4">Download the opening</a>
+              </video>
+            </article>
+            <details class="video-scene video-spoiler">
+              <summary>Watch the ending <span>Story spoilers</span></summary>
+              <video controls playsinline preload="none" width="1280" height="720" aria-label="The ending">
+                <source src="/media/cutscenes/50-years-of-chaos-final.mp4" type="video/mp4" />
+                <a href="/media/cutscenes/50-years-of-chaos-final.mp4">Download the ending</a>
+              </video>
+            </details>
+            <a class="video-link" href="/media/cutscenes/audio-credits.txt">Video audio credits</a>
+          </template>
+        </div>
+      </section>
+
       <section class="downloads" id="downloads" aria-labelledby="downloads-title" tabindex="-1">
         <div class="section-inner downloads-layout">
           <div>
             <h2 id="downloads-title" data-reveal>Get the game.</h2>
-            <p data-release-label data-reveal>Downloads open as builds become available.</p>
+            <p data-release-label data-reveal>Downloads unlock when the countdown ends.</p>
             <a class="release-notes" data-release-notes hidden>Release notes ↗</a>
             <a class="asset-credits" href="./asset-credits.txt">Asset credits</a>
           </div>
@@ -229,7 +254,7 @@
                 <span class="platform-icon"><img src="./icons/apple.svg" alt="" width="26" height="26" /></span>
                 <div><strong>macOS</strong><span>Apple Silicon / Intel</span></div>
               </div>
-              <span class="platform-status" data-pending>Coming soon</span>
+              <span class="platform-status" data-pending>At launch</span>
               <a class="platform-download" data-download hidden aria-label="Download for macOS">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
             </li>
             <li class="platform-windows" data-platform="windows" data-reveal>
@@ -237,7 +262,7 @@
                 <span class="platform-icon"><img src="./icons/windows.svg" alt="" width="26" height="26" /></span>
                 <div><strong>Windows</strong><span>PC · x86-64</span></div>
               </div>
-              <span class="platform-status" data-pending>Not yet available</span>
+              <span class="platform-status" data-pending>At launch</span>
               <a class="platform-download" data-download hidden aria-label="Download for Windows">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
             </li>
             <li class="platform-linux" data-platform="linux" data-reveal>
@@ -245,7 +270,7 @@
                 <span class="platform-icon"><img src="./icons/linux.svg" alt="" width="26" height="26" /></span>
                 <div><strong>Linux</strong><span>PC · x86-64</span></div>
               </div>
-              <span class="platform-status" data-pending>Not yet available</span>
+              <span class="platform-status" data-pending>At launch</span>
               <a class="platform-download" data-download hidden aria-label="Download for Linux">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
             </li>
             <li class="platform-batocera" data-platform="retrobat" data-reveal>
@@ -253,7 +278,7 @@
                 <span class="platform-icon"><img src="./icons/windows.svg" alt="" width="26" height="26" /></span>
                 <div><strong>RetroBat</strong><span>Windows · x86-64</span></div>
               </div>
-              <span class="platform-status" data-pending>Coming soon</span>
+              <span class="platform-status" data-pending>At launch</span>
               <a class="platform-download" data-download hidden aria-label="Download for RetroBat">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
             </li>
             <li class="platform-batocera" data-platform="batocera" data-reveal>
@@ -261,7 +286,7 @@
                 <span class="platform-icon"><img src="./icons/batocera.png" alt="" width="26" height="26" /></span>
                 <div><strong>Batocera</strong><span>PC · x86-64</span></div>
               </div>
-              <span class="platform-status" data-pending>Coming soon</span>
+              <span class="platform-status" data-pending>At launch</span>
               <a class="platform-download" data-download hidden aria-label="Download for Batocera PC">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
             </li>
             <li class="platform-batocera" data-platform="pi5" data-reveal>
@@ -269,7 +294,7 @@
                 <span class="platform-icon"><img src="./icons/batocera.png" alt="" width="26" height="26" /></span>
                 <div><strong>Batocera</strong><span>Raspberry Pi 5 · ARM64</span></div>
               </div>
-              <span class="platform-status" data-pending>Coming soon</span>
+              <span class="platform-status" data-pending>At launch</span>
               <a class="platform-download" data-download hidden aria-label="Download for Batocera on Raspberry Pi 5">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
             </li>
           </ul>

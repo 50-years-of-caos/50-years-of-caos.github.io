@@ -13,7 +13,6 @@ const EXPECTED_ASSETS = {
 
 function startCountdown() {
   const clock = document.querySelector("[data-countdown]");
-  const play = document.querySelector("[data-play]");
   const releaseAt = Date.parse(document.querySelector("#release-date").dateTime);
   const fields = [...clock.querySelectorAll("[data-unit]")];
   let timer;
@@ -21,9 +20,9 @@ function startCountdown() {
   function update() {
     const remaining = Math.ceil((releaseAt - Date.now()) / 1000);
     clock.hidden = remaining <= 0;
-    play.hidden = !clock.hidden;
     if (clock.hidden) {
       clearInterval(timer);
+      releaseContent();
       return;
     }
 
@@ -41,6 +40,19 @@ function startCountdown() {
 
   update();
   if (!clock.hidden) timer = setInterval(update, 1000);
+}
+
+function releaseContent() {
+  const template = document.querySelector("[data-cutscene-template]");
+  const players = document.querySelector("[data-cutscene-players]");
+  players.append(template.content.cloneNode(true));
+  players.hidden = false;
+  document.querySelector("[data-cutscene-placeholder]").hidden = true;
+  document.querySelector("[data-release-label]").textContent = "Checking available downloads…";
+  document.querySelectorAll("[data-pending]").forEach(status => {
+    status.textContent = "Unavailable";
+  });
+  void loadRelease();
 }
 
 function startMissionGallery() {
@@ -148,7 +160,7 @@ function startParallax() {
 async function loadRelease() {
   try {
     const response = await fetch(RELEASE_API, { headers: { Accept: "application/vnd.github+json" } });
-    if (!response.ok) return;
+    if (!response.ok) throw new Error("Download list unavailable.");
 
     const release = await response.json();
     let available = false;
@@ -165,16 +177,20 @@ async function loadRelease() {
       available = true;
     }
 
-    if (available) {
-      const releaseLabel = (release.name || release.tag_name || "")
-        .replace(/\bOli\b/gi, "")
-        .replace(/^[\s:–—-]+|[\s:–—-]+$/g, "");
-      document.querySelector("[data-release-label]").textContent = releaseLabel || "Latest release";
-      const notes = document.querySelector("[data-release-notes]");
-      notes.href = release.html_url;
-      notes.hidden = false;
+    if (!available) {
+      document.querySelector("[data-release-label]").textContent = "Downloads are unavailable.";
+      return;
     }
+
+    const releaseLabel = (release.name || release.tag_name || "")
+      .replace(/\bOli\b/gi, "")
+      .replace(/^[\s:–—-]+|[\s:–—-]+$/g, "");
+    document.querySelector("[data-release-label]").textContent = releaseLabel || "Latest release";
+    const notes = document.querySelector("[data-release-notes]");
+    notes.href = release.html_url;
+    notes.hidden = false;
   } catch (error) {
+    document.querySelector("[data-release-label]").textContent = "Downloads are unavailable. Reload to retry.";
     console.info("Could not load the public release.", error);
   }
 }
@@ -184,4 +200,3 @@ startCountdown();
 startRadio();
 startScrollReveals();
 startParallax();
-loadRelease();

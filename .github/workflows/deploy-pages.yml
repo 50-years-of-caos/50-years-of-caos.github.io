@@ -27,8 +27,8 @@ jobs:
       - run: npm run build
       - name: Install the browser build
         env:
-          WEB_RELEASE: https://github.com/romajs/game-downloads/releases/download/mojo-web-standard-v3
-          WEB_SHA256: c7c0b94b13e386218fe7e568a64ab3b9e8c0b61ac730264ecb6c83a7b98ae6c2
+          WEB_RELEASE: https://github.com/romajs/game-downloads/releases/download/mojo-web-standard-v4
+          WEB_SHA256: 7f8715839591baafc553fa1ed460bf8f421ac560cd982d4a9aa55643ebb6b253
         run: |
           archive="$RUNNER_TEMP/Oli-Web.zip"
           curl --fail --location --silent --show-error --retry 3 "$WEB_RELEASE/Oli-Web.zip" --output "$archive"
@@ -38,12 +38,12 @@ jobs:
           test -s dist/play/index.html
           test -s dist/play/index.pck
           test -s dist/play/index.wasm
-          node scripts/prepare-play.mjs
       - name: Install the cutscene videos
         env:
-          VIDEO_RELEASE: https://github.com/romajs/game-downloads/releases/download/mojo-videos-c9de2b8
+          VIDEO_RELEASE: https://github.com/romajs/game-downloads/releases/download/mojo-videos-a03f167
         run: |
-          cd dist/videos
+          mkdir -p dist/media/cutscenes
+          cd dist/media/cutscenes
           for asset in 50-years-of-chaos-abertura.mp4 50-years-of-chaos-final.mp4 opening-cover.webp audio-credits.txt; do
             curl --fail --location --silent --show-error --retry 3 "$VIDEO_RELEASE/$asset" --output "$asset"
           done

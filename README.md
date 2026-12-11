@@ -18,7 +18,7 @@ npm run preview
 
 ## Launch and downloads
 
-The countdown reads the timestamp from the release date in `index.html`. It counts down to December 12, 2026 at 16:00 in Brasília (19:00 UTC). At launch it disappears and reveals Play in browser. Before launch, the hosted game launcher returns direct visits to the countdown. Download links depend on the published release.
+The countdown reads the timestamp from the release date in `index.html`. It counts down to December 12, 2026 at 16:00 São Paulo time (19:00 UTC). When the countdown ends, the landing reveals the cutscene players and requests the download list from the published release. Play in browser is available before and after the countdown.
 
 The page watches the `mojo-latest` release tag in [`romajs/game-downloads`](https://github.com/romajs/game-downloads). Publish the packages below with those exact names to enable the matching buttons:
 
@@ -37,10 +37,10 @@ The Actions workflow deploys `dist` on every push to `main`. The site is served 
 
 The **Play in browser** link opens `/play/`. The Pages workflow downloads the pinned standard Web package from `romajs/game-downloads`, verifies its SHA-256, and extracts it into `dist/play/`. The game starts when loading completes. Add `?route=extended` to start new games on the Extended route. **Get the game** links to `#downloads`.
 
-To update the route, build the standard edition with `make package-web` in the game repository. Once that package is approved for public distribution, upload `Oli-Web.zip` to a new versioned release and update `WEB_RELEASE` and `WEB_SHA256` in the Pages workflow. To preview locally, extract `Oli-Web.zip` into `dist/play/` after `npm run build`, run `node scripts/prepare-play.mjs` to apply the landing countdown to the launcher, and run `npm run preview`.
+To update the route, build the standard edition with `make package-web` in the game repository. Once that package is approved for public distribution, upload `Oli-Web.zip` to a new versioned release and update `WEB_RELEASE` and `WEB_SHA256` in the Pages workflow. To preview locally, extract `Oli-Web.zip` into `dist/play/` after `npm run build` and run `npm run preview`.
 
 The images in `public/images/` include original game assets and landing page illustrations based on them. `asset-sources.md` records their sources.
 
 ## Cutscenes
 
-`/videos/` hosts the opening and the ending from the birthday edition. The ending is behind a spoiler disclosure. Pages downloads the two MP4s, the opening poster and the audio credits from the versioned video release and checks them against `scripts/cutscenes.sha256`.
+The Cutscenes section on the landing hosts the birthday edition’s opening and ending. The ending is behind a spoiler disclosure. The old `/videos/` bookmark redirects to that section. Pages downloads the two MP4s, the opening poster and the audio credits from the versioned video release and checks them against `scripts/cutscenes.sha256`.
