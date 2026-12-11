@@ -1,10 +1,33 @@
-const tracks = [
+const chiptunes = "https://opengameart.org/content/5-chiptunes-action";
+
+const soundtrack = [
   {
     label: "Title Theme",
     file: "level-3.mp3",
     artist: "Juhani Junkala",
     credit: "Level 3 · 5 Chiptunes (Action) · CC0 1.0",
-    source: "https://opengameart.org/content/5-chiptunes-action",
+    source: chiptunes,
+  },
+  {
+    label: "Opening Cutscene",
+    file: "opening.mp3",
+    artist: "Juhani Junkala",
+    credit: "Title Screen · 5 Chiptunes (Action) · CC0 1.0",
+    source: chiptunes,
+  },
+  {
+    label: "OBSOLETE Awakens",
+    file: "dark-intro.mp3",
+    artist: "Nikke",
+    credit: "Dark Intro · CC0 1.0",
+    source: "https://opengameart.org/content/dark-intro",
+  },
+  {
+    label: "Made in Germany",
+    file: "level-1.mp3",
+    artist: "Juhani Junkala",
+    credit: "Level 1 · 5 Chiptunes (Action) · CC0 1.0",
+    source: chiptunes,
   },
   {
     label: "Heavy Metal Madness",
@@ -21,13 +44,67 @@ const tracks = [
     source: "https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100865",
   },
   {
+    label: "The Crypto Mines",
+    file: "crypto-mines.mp3",
+    artist: "Roma JS Game Studios",
+    credit: "Original synthesized loop · Public game edition",
+    source: "https://www.romajs.dev/games",
+  },
+  {
     label: "The Artificial Idiocracy",
+    file: "level-2.mp3",
+    artist: "Juhani Junkala",
+    credit: "Level 2 · 5 Chiptunes (Action) · CC0 1.0",
+    source: chiptunes,
+  },
+  {
+    label: "The Birthday Party",
+    file: "birthday-cake.mp3",
+    artist: "Viktor Kraus",
+    credit: "Birthday Cake · CC BY 3.0 · Vienna Symphonic Library · Web level adjusted",
+    source: "https://opengameart.org/content/birthday-cake",
+  },
+  {
+    label: "Final Toast & Score",
+    file: "final-toast.mp3",
+    artist: "ISAo",
+    credit: "A Second a Day From Birth · SOUND AIRYLUVS by ISAo · OGA-BY 3.0 · Web level adjusted",
+    source: "https://opengameart.org/content/funny-and-cute-acoustic-ending-theme",
+  },
+  {
+    label: "Game Over",
+    file: "game-over.mp3",
+    artist: "Joth",
+    credit: "Bossa Nova (8bit Bossa) · CC0 1.0",
+    source: "https://opengameart.org/content/bossa-nova",
+  },
+];
+
+const bonusTracks = [
+  {
+    label: "OBSOLETE Arena (Alternate)",
     file: "old-broken-radio.mp3",
     artist: "Gichco",
     credit: "Old Broken Radio · CC0 1.0",
     source: "https://opengameart.org/content/lo-fi-chiptune-glitch-dnb",
   },
+  {
+    label: "The Crypto Mines (Alternate)",
+    file: "pynchon.mp3",
+    artist: "James Gargette",
+    credit: "PYNCHON · CC0 1.0",
+    source: "https://opengameart.org/content/pynchon",
+  },
+  {
+    label: "Chiptune Ending",
+    file: "chiptune-ending.mp3",
+    artist: "Juhani Junkala",
+    credit: "Ending · 5 Chiptunes (Action) · CC0 1.0",
+    source: chiptunes,
+  },
 ];
+
+const tracks = [...soundtrack, ...bonusTracks];
 
 export function startRadio() {
   const radio = document.querySelector("[data-radio]");
@@ -36,6 +113,7 @@ export function startRadio() {
   const audio = radio.querySelector("audio");
   const title = radio.querySelector("[data-radio-title]");
   const artist = radio.querySelector("[data-radio-artist]");
+  const picker = radio.querySelector("[data-radio-picker]");
   const play = radio.querySelector("[data-radio-play]");
   const mute = radio.querySelector("[data-radio-mute]");
   const volume = radio.querySelector("#radio-volume");
@@ -46,6 +124,13 @@ export function startRadio() {
   let loaded = -1;
   let request = 0;
   let mixer;
+
+  for (const [label, group] of [["Game soundtrack", soundtrack], ["Bonus tracks", bonusTracks]]) {
+    const options = document.createElement("optgroup");
+    options.label = label;
+    options.append(...group.map((track) => new Option(track.label)));
+    picker.append(options);
+  }
 
   audio.volume = volume.valueAsNumber / 100;
   const nativeVolume = audio.volume === volume.valueAsNumber / 100;
@@ -84,6 +169,7 @@ export function startRadio() {
 
   function updateTrack() {
     const track = tracks[selected];
+    picker.selectedIndex = selected;
     title.textContent = track.label;
     artist.textContent = track.artist;
     artist.href = track.source;
@@ -123,11 +209,15 @@ export function startRadio() {
     }
   }
 
-  function selectTrack(step, keepPlaying = !audio.paused && !audio.ended) {
-    selected = (selected + step + tracks.length) % tracks.length;
+  function selectTrack(index, keepPlaying = !audio.paused && !audio.ended) {
+    selected = index;
     updateTrack();
     notice.hidden = true;
     if (keepPlaying) playTrack();
+  }
+
+  function stepTrack(step, keepPlaying) {
+    selectTrack((selected + step + tracks.length) % tracks.length, keepPlaying);
   }
 
   play.addEventListener("click", () => {
@@ -139,8 +229,9 @@ export function startRadio() {
       updateControls();
     }
   });
-  radio.querySelector("[data-radio-previous]").addEventListener("click", () => selectTrack(-1));
-  radio.querySelector("[data-radio-next]").addEventListener("click", () => selectTrack(1));
+  radio.querySelector("[data-radio-previous]").addEventListener("click", () => stepTrack(-1));
+  radio.querySelector("[data-radio-next]").addEventListener("click", () => stepTrack(1));
+  picker.addEventListener("change", () => selectTrack(picker.selectedIndex));
   volume.addEventListener("input", adjustVolume);
   mute.addEventListener("click", () => { audio.muted = !audio.muted; });
   audio.addEventListener("volumechange", updateControls);
@@ -152,7 +243,7 @@ export function startRadio() {
       updateControls();
     });
   }
-  audio.addEventListener("ended", () => selectTrack(1, true));
+  audio.addEventListener("ended", () => stepTrack(1, true));
   audio.addEventListener("error", showError);
   audio.addEventListener("timeupdate", updateProgress);
   updateTrack();

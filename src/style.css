@@ -198,9 +198,38 @@ h2 {
   font-weight: 700;
 }
 
-.radio-track span {
+.radio-track > span:last-child {
   color: var(--muted);
   font-size: 0.9em;
+}
+
+.radio-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.radio-picker::after {
+  content: "";
+  width: 0.42rem;
+  height: 0.25rem;
+  background: var(--signal);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.radio-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.radio-picker:focus-within {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
 }
 
 .radio-track a {

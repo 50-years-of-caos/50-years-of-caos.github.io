@@ -27,12 +27,31 @@ Windows is a trademark of Microsoft Corporation.
 CHAOS FM
 “Level 3” by Juhani Junkala (SubspaceAudio), CC0 1.0:
 https://opengameart.org/content/5-chiptunes-action
+The same CC0 collection supplies “Title Screen” (opening), “Level 1” (Made in Germany),
+“Level 2” (The Artificial Idiocracy), and “Ending” (chiptune bonus).
+“Dark Intro” by Nikke, CC0 1.0:
+https://opengameart.org/content/dark-intro
 “Megasong” by Emma_MA, CC0 1.0:
 https://opengameart.org/content/megasong
 “Lagoa v2” by Kevin MacLeod (incompetech.com), CC BY 4.0:
 https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100865
 https://creativecommons.org/licenses/by/4.0/
+“The Crypto Mines” is the original synthesized backing loop from the public game.
+Roma JS Game Studios: https://www.romajs.dev/games
+“Birthday Cake” composed, performed, mixed and mastered by Viktor Kraus, CC BY 3.0:
+https://opengameart.org/content/birthday-cake
+https://creativecommons.org/licenses/by/3.0/
+Orchestral samples included in this recording from the Vienna Symphonic Library.
+“A Second a Day From Birth” by SOUND AIRYLUVS by ISAo, OGA-BY 3.0:
+https://opengameart.org/content/funny-and-cute-acoustic-ending-theme
+https://airyluvs.com/
+https://static.opengameart.org/OGA-BY-3.0.txt
+“Bossa Nova (8bit Bossa)” by Joth, CC0 1.0:
+https://opengameart.org/content/bossa-nova
 “Old Broken Radio” by Gichco (obscure music), CC0 1.0:
 https://opengameart.org/content/lo-fi-chiptune-glitch-dnb
+“PYNCHON” by James Gargette, CC0 1.0:
+https://opengameart.org/content/pynchon
 CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
-The radio uses full-length, level-matched MP3 versions of the game files.
+The radio uses full-length, level-matched MP3 versions.
+The synthesized Crypto Mines loop repeats for about one minute and fades out.
