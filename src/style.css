@@ -527,6 +527,21 @@ h2 {
   box-shadow: inset 3px 0 var(--gold), 0 0 1.45rem #ffc45e40;
 }
 
+.button-secondary {
+  border-color: #62596b;
+  background: #23202e;
+  box-shadow: none;
+  color: #c6bfcc;
+}
+
+.button-secondary .menu-cursor { background: currentColor; }
+.button-secondary .button-arrow { color: inherit; }
+
+.button-secondary:hover, .button-secondary:focus-visible {
+  border-color: var(--gold);
+  box-shadow: none;
+}
+
 .button-arrow {
   color: var(--gold);
   transition: transform 180ms;
