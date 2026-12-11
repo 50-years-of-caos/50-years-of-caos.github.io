@@ -1,4 +1,4 @@
-# Oli — 50 Years of Chaos website
+# 50 Years of Chaos website
 
 Independent GitHub Pages landing page for the game. The static Vite site displays an animated title, a launch countdown, and an illustrated gallery of the five campaign stages.
 

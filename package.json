@@ -1,7 +1,7 @@
 {
   "name": "mojo-50-years-of-caos-site",
   "version": "0.1.0",
-  "description": "Official landing page for Oli \u2014 50 Years of Chaos",
+  "description": "Official landing page for 50 Years of Chaos",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -163,13 +163,16 @@ async function loadRelease() {
     }
 
     if (available) {
-      document.querySelector("[data-release-label]").textContent = release.name || release.tag_name;
+      const releaseLabel = (release.name || release.tag_name || "")
+        .replace(/\bOli\b/gi, "")
+        .replace(/^[\s:–—-]+|[\s:–—-]+$/g, "");
+      document.querySelector("[data-release-label]").textContent = releaseLabel || "Latest release";
       const notes = document.querySelector("[data-release-notes]");
       notes.href = release.html_url;
       notes.hidden = false;
     }
   } catch (error) {
-    console.info("Could not load the public Oli release.", error);
+    console.info("Could not load the public release.", error);
   }
 }
 
