@@ -1114,3 +1114,69 @@ h2 {
   .button:hover .button-arrow { transform: none; }
   .platforms li:hover .platform-icon { transform: none; }
 }
+
+.video-link {
+  color: var(--signal);
+  text-underline-offset: 0.24em;
+}
+
+.video-page {
+  width: min(100% - 2 * var(--gutter), 65rem);
+  margin: 0 auto;
+  padding-block: clamp(2rem, 6vw, 5rem);
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.video-header h1 {
+  margin-top: 0.45rem;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1;
+}
+
+.video-scene {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.video-scene h2, .video-spoiler summary {
+  font-size: clamp(1.55rem, 3.5vw, 2.45rem);
+}
+
+.video-scene p, .video-spoiler span {
+  color: var(--muted);
+}
+
+.video-scene video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-top: 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: #050408;
+}
+
+.video-spoiler {
+  padding: 0.8rem clamp(0.8rem, 3vw, 1.5rem);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.video-spoiler summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.video-spoiler summary:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.video-spoiler span {
+  margin-left: 0.65rem;
+  font-size: 1rem;
+  font-weight: 400;
+}

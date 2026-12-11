@@ -38,6 +38,16 @@ jobs:
           test -s dist/play/index.html
           test -s dist/play/index.pck
           test -s dist/play/index.wasm
+          node scripts/prepare-play.mjs
+      - name: Install the cutscene videos
+        env:
+          VIDEO_RELEASE: https://github.com/romajs/game-downloads/releases/download/mojo-videos-c9de2b8
+        run: |
+          cd dist/videos
+          for asset in 50-years-of-chaos-abertura.mp4 50-years-of-chaos-final.mp4 opening-cover.webp audio-credits.txt; do
+            curl --fail --location --silent --show-error --retry 3 "$VIDEO_RELEASE/$asset" --output "$asset"
+          done
+          sha256sum -c "$GITHUB_WORKSPACE/scripts/cutscenes.sha256"
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:

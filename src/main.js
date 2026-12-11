@@ -13,6 +13,7 @@ const EXPECTED_ASSETS = {
 
 function startCountdown() {
   const clock = document.querySelector("[data-countdown]");
+  const play = document.querySelector("[data-play]");
   const releaseAt = Date.parse(document.querySelector("#release-date").dateTime);
   const fields = [...clock.querySelectorAll("[data-unit]")];
   let timer;
@@ -20,6 +21,7 @@ function startCountdown() {
   function update() {
     const remaining = Math.ceil((releaseAt - Date.now()) / 1000);
     clock.hidden = remaining <= 0;
+    play.hidden = !clock.hidden;
     if (clock.hidden) {
       clearInterval(timer);
       return;

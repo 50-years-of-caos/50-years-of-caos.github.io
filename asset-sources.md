@@ -75,3 +75,11 @@ The station uses music from the public game and the verified recording of Jail B
 | `public/audio/birthday-cake.mp3` | `birthday.mp3`, −3.4 dB | Viktor Kraus, CC BY 3.0. [Birthday Cake](https://opengameart.org/content/birthday-cake). Includes orchestral samples from the Vienna Symphonic Library. | `f34da58f40db0cf088ead1409b3bc9957f02d606d1716291771e49c6db366496` → `46c2d94a4d186664fd19412429f96dd65b4ebe0188865d46f8780262a4d5ac78` |
 | `public/audio/final-toast.mp3` | `ending.mp3`, −1.2 dB | SOUND AIRYLUVS by ISAo, OGA-BY 3.0. [A Second a Day From Birth](https://opengameart.org/content/funny-and-cute-acoustic-ending-theme) | `17cf39998cd93db988a4d128e8ecea1dd1bd77a7c20deb8b370553af244e1918` → `a5cc2dbc5932f7c253e0f57a59d844a6b9ed856bbb0a35ffcefd5b19861a2cac` |
 | `public/audio/game-over.mp3` | `8bit-bossa.mp3`, −0.4 dB | Joth, CC0 1.0. [Bossa Nova](https://opengameart.org/content/bossa-nova) | `0ee835fd279ac5fa15f9346744cbafc2ba800c1c0671b78ca9abe2b4353402f7` → `de5623186153b248fffc9e476fda20f320f820d04530c0d51349ee4e480d450f` |
+
+## Cutscene recordings
+
+The opening, ending, and opening poster were captured from birthday edition
+revision `c9de2b8` at 720p and 60 fps. The site opening uses the audio cues
+bundled with the browser build. The site hosts the recordings and their
+audio credits under `/videos/`. The release hashes are pinned in
+`scripts/cutscenes.sha256`.
