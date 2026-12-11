@@ -1,4 +1,5 @@
 import "./style.css";
+import { startRadio } from "./radio.js";
 
 const RELEASE_API = "https://api.github.com/repos/romajs/game-downloads/releases/tags/mojo-latest";
 const EXPECTED_ASSETS = {
@@ -174,6 +175,7 @@ async function loadRelease() {
 
 startMissionGallery();
 startCountdown();
+startRadio();
 startScrollReveals();
 startParallax();
 loadRelease();

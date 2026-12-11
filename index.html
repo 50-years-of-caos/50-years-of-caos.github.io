@@ -21,6 +21,60 @@
     <title>Oli — 50 Years of Chaos</title>
   </head>
   <body>
+    <header class="site-header">
+      <div class="section-inner">
+        <details class="radio" data-radio>
+          <summary class="radio-toggle">
+            <span class="radio-signal" aria-hidden="true"><span></span><span></span><span></span></span>
+            CHAOS FM
+          </summary>
+          <section class="radio-panel" aria-label="CHAOS FM player">
+            <div class="radio-track" aria-live="polite" aria-atomic="true">
+              <p class="radio-track-title" data-radio-title>Level 3</p>
+              <p data-radio-artist>Juhani Junkala</p>
+            </div>
+            <div class="radio-transport" role="group" aria-label="Playback controls">
+              <button type="button" data-radio-previous>Previous</button>
+              <button type="button" class="radio-play" data-radio-play>Play</button>
+              <button type="button" data-radio-next>Next</button>
+            </div>
+            <div class="radio-volume">
+              <label for="radio-volume">Volume</label>
+              <input id="radio-volume" type="range" min="0" max="100" value="45" />
+              <button type="button" data-radio-mute aria-pressed="false">Mute</button>
+            </div>
+            <p class="radio-error" data-radio-error role="status" hidden></p>
+            <details class="radio-credits">
+              <summary>Music credits</summary>
+              <ul>
+                <li data-track="./audio/level-3.mp3">
+                  <strong data-track-title>Level 3</strong>
+                  <span data-track-artist>Juhani Junkala</span>
+                  <span class="radio-credit-links"><a href="https://opengameart.org/content/5-chiptunes-action">Source</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></span>
+                </li>
+                <li data-track="./audio/megasong.mp3">
+                  <strong data-track-title>Megasong</strong>
+                  <span data-track-artist>Emma_MA</span>
+                  <span class="radio-credit-links"><a href="https://opengameart.org/content/megasong">Source</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></span>
+                </li>
+                <li data-track="./audio/lagoa-v2.mp3">
+                  <strong data-track-title>Lagoa v2</strong>
+                  <span data-track-artist>Kevin MacLeod</span>
+                  <span class="radio-credit-links"><a href="https://incompetech.com/music/royalty-free/index.html?Search=Search&amp;isrc=USUAN1100865">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+                </li>
+                <li data-track="./audio/old-broken-radio.mp3">
+                  <strong data-track-title>Old Broken Radio</strong>
+                  <span data-track-artist>Gichco</span>
+                  <span class="radio-credit-links"><a href="https://opengameart.org/content/lo-fi-chiptune-glitch-dnb">Source</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></span>
+                </li>
+              </ul>
+              <p>Web versions use level-matched MP3 audio.</p>
+            </details>
+          </section>
+          <audio preload="none"></audio>
+        </details>
+      </div>
+    </header>
     <main>
       <section class="hero" aria-labelledby="title">
         <div class="scope" aria-hidden="true">

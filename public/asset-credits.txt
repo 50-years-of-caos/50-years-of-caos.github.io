@@ -23,3 +23,16 @@ Original-color icons from Devicon: https://github.com/devicons/devicon
 MIT notice: licenses/MIT-Devicon.txt
 Tux originally drawn by Larry Ewing with GIMP.
 Windows is a trademark of Microsoft Corporation.
+
+CHAOS FM
+“Level 3” by Juhani Junkala (SubspaceAudio), CC0 1.0:
+https://opengameart.org/content/5-chiptunes-action
+“Megasong” by Emma_MA, CC0 1.0:
+https://opengameart.org/content/megasong
+“Lagoa v2” by Kevin MacLeod (incompetech.com), CC BY 4.0:
+https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100865
+https://creativecommons.org/licenses/by/4.0/
+“Old Broken Radio” by Gichco (obscure music), CC0 1.0:
+https://opengameart.org/content/lo-fi-chiptune-glitch-dnb
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+The radio uses full-length, level-matched MP3 versions of the game files.

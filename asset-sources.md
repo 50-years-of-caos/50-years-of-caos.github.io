@@ -57,3 +57,14 @@ Sources checked on 2026-12-08. License and attribution notices ship in [asset-cr
 | `public/images/memory-workshop.webp` | PNG from the game, encoded with `cwebp -q 92`. Source SHA-256 `9356c13c1ce94b380eeb6a227c9f518b9abe13fd5c8d3e4768557f4b6b523431`. | `0dfd6c7674108ab07d4391a00e9c25c8528e67caa730cb7c4a25a5ba4d17e816` |
 | `src/fonts/dseg7-classic-bold.woff2` | DSEG7 Classic Bold by keshikan, [DSEG 0.46.0](https://registry.npmjs.org/dseg/-/dseg-0.46.0.tgz), extracted unchanged. [OFL 1.1](public/licenses/OFL-DSEG.txt). | `ec2e7499bc8ac8f8225e1fb6a5d45ff6083c6e2b0efbaf99d37fa7b42a5767ff` |
 | `public/icons/windows.svg`, `public/icons/linux.svg` | [Devicon Windows](https://github.com/devicons/devicon/blob/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/windows11/windows11-original.svg) and [Devicon Linux](https://github.com/devicons/devicon/blob/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/linux/linux-original.svg), extracted unchanged. [MIT notice](public/licenses/MIT-Devicon.txt). | `11ac9b1e84c8c36c21629d03f26ce699b7d2e56bf702ea2e8eb2637cd2271c56` · `cf50ae4a263c6142963fad3561f7cb0311d0d41cc6189eadfb34f81a8a36acb0` |
+
+## CHAOS FM
+
+The site uses four full-length tracks from the game's `assets/runtime/audio/` folder. Sources and licenses were checked on 2026-12-11. The web copies use FFmpeg with `-map 0:a:0 -map_metadata -1 -af volume=<gain>dB -c:a libmp3lame -q:a 4`. Fixed gain matches the tracks around −16 LUFS without changing their dynamics. The music credits are in the player and [asset-credits.txt](public/asset-credits.txt).
+
+| Web file | Game file and gain | Creator and license | SHA-256 (game → web) |
+| --- | --- | --- | --- |
+| `public/audio/level-3.mp3` | `chiptune-level-3.wav`, −8.9 dB | Juhani Junkala, CC0 1.0. [5 Chiptunes (Action)](https://opengameart.org/content/5-chiptunes-action) | `c30ae8521119deefd0e22224310e45c07ca726c20760dd93e64e02b9b59a8e6c` → `33e0907290b4cbda4cfe7938164de4a62e16e96c8c9f3ea3b63dcc600c3ddc88` |
+| `public/audio/megasong.mp3` | `megasong.mp3`, −9.3 dB | Emma_MA, CC0 1.0. [Megasong](https://opengameart.org/content/megasong) | `13ac89fa8e5b12b78c872f981376315d0b9d33829ab85f259972be54913f8239` → `c96c4d61c0cfbe433292f218acdd1352e692c40543d4c6baf75ce59532ed43d0` |
+| `public/audio/lagoa-v2.mp3` | `lagoa-v2.mp3`, −4.5 dB | Kevin MacLeod (incompetech.com), CC BY 4.0. [Lagoa v2](https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100865) | `0ea342a884aa05149b92a96989e1226c069ce3f04c94b60253d571ee20841e5a` → `c0133919d144028b5299ec5cf1828e41c62a5e583ebce01ae911e65c201ef6c2` |
+| `public/audio/old-broken-radio.mp3` | `old-broken-radio.mp3`, −4.0 dB | Gichco (obscure music), CC0 1.0. [Lo-fi chiptune glitch D'n'B](https://opengameart.org/content/lo-fi-chiptune-glitch-dnb) | `0c078ea76847572e03b56df529a4c241e71512805f7742913c0bbb1047d5408f` → `cc79b26d465bdf4de9cebcb926f53b44f5898b4fcb575dc6e3b642ec8fcbe797` |
