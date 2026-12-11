@@ -1,6 +1,6 @@
 const chiptunes = "https://opengameart.org/content/5-chiptunes-action";
 
-const soundtrack = [
+const tracks = [
   {
     label: "Title Theme",
     file: "level-3.mp3",
@@ -45,10 +45,10 @@ const soundtrack = [
   },
   {
     label: "The Crypto Mines",
-    file: "crypto-mines.mp3",
-    artist: "Roma JS Game Studios",
-    credit: "Original synthesized loop · Public game edition",
-    source: "https://www.romajs.dev/games",
+    file: "jail-break.mp3",
+    artist: "Szymat",
+    credit: "Jail Break · Szymon Matuszewski · Little Game Music Pack · CC BY 3.0 · Web level adjusted",
+    source: "https://opengameart.org/content/little-game-music-pack",
   },
   {
     label: "The Artificial Idiocracy",
@@ -80,32 +80,6 @@ const soundtrack = [
   },
 ];
 
-const bonusTracks = [
-  {
-    label: "OBSOLETE Arena (Alternate)",
-    file: "old-broken-radio.mp3",
-    artist: "Gichco",
-    credit: "Old Broken Radio · CC0 1.0",
-    source: "https://opengameart.org/content/lo-fi-chiptune-glitch-dnb",
-  },
-  {
-    label: "The Crypto Mines (Alternate)",
-    file: "pynchon.mp3",
-    artist: "James Gargette",
-    credit: "PYNCHON · CC0 1.0",
-    source: "https://opengameart.org/content/pynchon",
-  },
-  {
-    label: "Chiptune Ending",
-    file: "chiptune-ending.mp3",
-    artist: "Juhani Junkala",
-    credit: "Ending · 5 Chiptunes (Action) · CC0 1.0",
-    source: chiptunes,
-  },
-];
-
-const tracks = [...soundtrack, ...bonusTracks];
-
 export function startRadio() {
   const radio = document.querySelector("[data-radio]");
   if (!radio) return;
@@ -125,12 +99,7 @@ export function startRadio() {
   let request = 0;
   let mixer;
 
-  for (const [label, group] of [["Game soundtrack", soundtrack], ["Bonus tracks", bonusTracks]]) {
-    const options = document.createElement("optgroup");
-    options.label = label;
-    options.append(...group.map((track) => new Option(track.label)));
-    picker.append(options);
-  }
+  picker.append(...tracks.map((track) => new Option(track.label)));
 
   audio.volume = volume.valueAsNumber / 100;
   const nativeVolume = audio.volume === volume.valueAsNumber / 100;
