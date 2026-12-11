@@ -8,6 +8,7 @@ const EXPECTED_ASSETS = {
   linux: "Oli-Linux-x86_64.tar.gz",
   batocera: "Oli-Batocera-x86_64.zip",
   pi5: "Oli-Batocera-Pi5.zip",
+  retrobat: "Oli-RetroBat-x86_64.zip",
 };
 
 function startCountdown() {
