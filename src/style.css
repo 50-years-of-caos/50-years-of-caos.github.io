@@ -420,6 +420,14 @@ h2 {
   gap: 1.05rem;
 }
 
+.launch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+}
+
 .release-date {
   display: flex;
   align-items: center;
