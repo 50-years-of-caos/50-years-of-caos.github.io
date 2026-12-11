@@ -1,20 +1,46 @@
+const tracks = [
+  {
+    label: "Title Theme",
+    file: "level-3.mp3",
+    artist: "Juhani Junkala",
+    credit: "Level 3 · 5 Chiptunes (Action) · CC0 1.0",
+    source: "https://opengameart.org/content/5-chiptunes-action",
+  },
+  {
+    label: "Heavy Metal Madness",
+    file: "megasong.mp3",
+    artist: "Emma_MA",
+    credit: "Megasong · CC0 1.0",
+    source: "https://opengameart.org/content/megasong",
+  },
+  {
+    label: "Brazil.exe",
+    file: "lagoa-v2.mp3",
+    artist: "Kevin MacLeod",
+    credit: "Lagoa v2 · incompetech.com · CC BY 4.0 · Web level adjusted",
+    source: "https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100865",
+  },
+  {
+    label: "The Artificial Idiocracy",
+    file: "old-broken-radio.mp3",
+    artist: "Gichco",
+    credit: "Old Broken Radio · CC0 1.0",
+    source: "https://opengameart.org/content/lo-fi-chiptune-glitch-dnb",
+  },
+];
+
 export function startRadio() {
   const radio = document.querySelector("[data-radio]");
   if (!radio) return;
 
-  const trigger = radio.querySelector(".radio-toggle");
   const audio = radio.querySelector("audio");
   const title = radio.querySelector("[data-radio-title]");
   const artist = radio.querySelector("[data-radio-artist]");
   const play = radio.querySelector("[data-radio-play]");
   const mute = radio.querySelector("[data-radio-mute]");
   const volume = radio.querySelector("#radio-volume");
+  const progress = radio.querySelector("[data-radio-progress]");
   const notice = radio.querySelector("[data-radio-error]");
-  const tracks = Array.from(radio.querySelectorAll("[data-track]"), (track) => ({
-    url: track.dataset.track,
-    title: track.querySelector("[data-track-title]").textContent,
-    artist: track.querySelector("[data-track-artist]").textContent,
-  }));
 
   let selected = 0;
   let loaded = -1;
@@ -49,8 +75,26 @@ export function startRadio() {
   }
 
   function updateControls() {
-    play.textContent = audio.paused || audio.ended ? "Play" : "Pause";
+    const paused = audio.paused || audio.ended;
+    play.setAttribute("aria-label", paused ? "Play" : "Pause");
+    play.title = paused ? "Play" : "Pause";
+    play.classList.toggle("is-playing", !paused);
     mute.setAttribute("aria-pressed", String(audio.muted));
+  }
+
+  function updateTrack() {
+    const track = tracks[selected];
+    title.textContent = track.label;
+    artist.textContent = track.artist;
+    artist.href = track.source;
+    artist.title = track.credit;
+    artist.setAttribute("aria-label", `${track.artist}. ${track.credit}. Opens in a new tab.`);
+    progress.value = 0;
+  }
+
+  function updateProgress() {
+    if (loaded !== selected || !(audio.duration > 0)) return;
+    progress.value = audio.currentTime / audio.duration;
   }
 
   function showError() {
@@ -64,7 +108,7 @@ export function startRadio() {
     const currentRequest = ++request;
     notice.hidden = true;
     if (loaded !== selected || audio.error) {
-      audio.src = tracks[selected].url;
+      audio.src = `./audio/${tracks[selected].file}`;
       loaded = selected;
     }
     try {
@@ -81,8 +125,7 @@ export function startRadio() {
 
   function selectTrack(step, keepPlaying = !audio.paused && !audio.ended) {
     selected = (selected + step + tracks.length) % tracks.length;
-    title.textContent = tracks[selected].title;
-    artist.textContent = tracks[selected].artist;
+    updateTrack();
     notice.hidden = true;
     if (keepPlaying) playTrack();
   }
@@ -111,14 +154,6 @@ export function startRadio() {
   }
   audio.addEventListener("ended", () => selectTrack(1, true));
   audio.addEventListener("error", showError);
-
-  document.addEventListener("click", (event) => {
-    if (radio.open && !radio.contains(event.target)) radio.open = false;
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !radio.open) return;
-    const restoreFocus = radio.contains(document.activeElement);
-    radio.open = false;
-    if (restoreFocus) trigger.focus();
-  });
+  audio.addEventListener("timeupdate", updateProgress);
+  updateTrack();
 }
