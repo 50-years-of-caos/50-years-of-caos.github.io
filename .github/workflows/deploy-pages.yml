@@ -38,6 +38,7 @@ jobs:
           test -s dist/play/index.html
           test -s dist/play/index.pck
           test -s dist/play/index.wasm
+          node scripts/brand-play.mjs dist
       - name: Install the cutscene videos
         env:
           VIDEO_RELEASE: https://github.com/romajs/game-downloads/releases/download/mojo-videos-a03f167
