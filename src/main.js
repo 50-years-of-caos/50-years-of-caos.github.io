@@ -22,7 +22,7 @@ function startCountdown() {
     clock.hidden = remaining <= 0;
     if (clock.hidden) {
       clearInterval(timer);
-      releaseContent();
+      revealDownloads();
       return;
     }
 
@@ -42,12 +42,7 @@ function startCountdown() {
   if (!clock.hidden) timer = setInterval(update, 1000);
 }
 
-function releaseContent() {
-  const template = document.querySelector("[data-cutscene-template]");
-  const players = document.querySelector("[data-cutscene-players]");
-  players.append(template.content.cloneNode(true));
-  players.hidden = false;
-  document.querySelector("[data-cutscene-placeholder]").hidden = true;
+function revealDownloads() {
   document.querySelector("[data-release-label]").textContent = "Checking available downloads…";
   document.querySelectorAll("[data-pending]").forEach(status => {
     status.textContent = "Unavailable";

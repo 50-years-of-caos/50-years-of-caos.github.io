@@ -82,4 +82,4 @@ The opening is a 720p, 60 fps capture of birthday Web revision `a03f167`,
 including its original Dr. Evil and Austin audio cues. The approved ending
 and opening poster are from revision `c9de2b8`. The recordings and their audio
 credits are served under `/media/cutscenes/` and shown in the landing’s
-Cutscenes section after launch. See `scripts/cutscenes.sha256` for their hashes.
+Trailers section. See `scripts/cutscenes.sha256` for their hashes.

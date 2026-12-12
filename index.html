@@ -96,8 +96,31 @@
                 <dd><span class="unlit-segments" aria-hidden="true">88</span><span data-unit="seconds"></span></dd>
               </div>
             </dl>
-            <a class="video-link" href="#cutscenes">Cutscenes <span aria-hidden="true">→</span></a>
+            <a class="video-link" href="#trailers">Trailers <span aria-hidden="true">→</span></a>
           </div>
+        </div>
+      </section>
+
+      <section class="trailers" id="trailers" aria-labelledby="trailers-title">
+        <div class="section-inner trailers-layout" id="cutscenes">
+          <h2 id="trailers-title" data-reveal>Trailers</h2>
+          <div class="trailer-grid">
+            <article class="trailer" aria-labelledby="opening">
+              <h3 id="opening">The opening</h3>
+              <video controls playsinline preload="none" poster="/media/cutscenes/opening-cover.webp" width="1280" height="720" aria-labelledby="opening">
+                <source src="/media/cutscenes/50-years-of-chaos-abertura.mp4" type="video/mp4" />
+                <a href="/media/cutscenes/50-years-of-chaos-abertura.mp4">Download the opening</a>
+              </video>
+            </article>
+            <article class="trailer" aria-labelledby="ending">
+              <h3 id="ending">The ending <span id="ending-spoilers">Story spoilers</span></h3>
+              <video controls playsinline preload="none" poster="./images/cake-test-chamber.webp" width="1280" height="720" aria-labelledby="ending" aria-describedby="ending-spoilers">
+                <source src="/media/cutscenes/50-years-of-chaos-final.mp4" type="video/mp4" />
+                <a href="/media/cutscenes/50-years-of-chaos-final.mp4">Download the ending</a>
+              </video>
+            </article>
+          </div>
+          <a class="video-link" href="/media/cutscenes/audio-credits.txt">Video audio credits</a>
         </div>
       </section>
 
@@ -212,31 +235,6 @@
               </div>
             </div>
           </figure>
-        </div>
-      </section>
-
-      <section class="cutscenes" id="cutscenes" aria-labelledby="cutscenes-title">
-        <div class="section-inner cutscenes-layout">
-          <h2 id="cutscenes-title" data-reveal>Cutscenes</h2>
-          <p class="cutscene-placeholder" data-cutscene-placeholder>The opening and ending unlock when the countdown ends.</p>
-          <div class="cutscene-players" data-cutscene-players hidden></div>
-          <template data-cutscene-template>
-            <article class="video-scene" aria-labelledby="opening">
-              <h3 id="opening">The opening</h3>
-              <video controls playsinline preload="none" poster="/media/cutscenes/opening-cover.webp" width="1280" height="720" aria-labelledby="opening">
-                <source src="/media/cutscenes/50-years-of-chaos-abertura.mp4" type="video/mp4" />
-                <a href="/media/cutscenes/50-years-of-chaos-abertura.mp4">Download the opening</a>
-              </video>
-            </article>
-            <details class="video-scene video-spoiler">
-              <summary>Watch the ending <span>Story spoilers</span></summary>
-              <video controls playsinline preload="none" width="1280" height="720" aria-label="The ending">
-                <source src="/media/cutscenes/50-years-of-chaos-final.mp4" type="video/mp4" />
-                <a href="/media/cutscenes/50-years-of-chaos-final.mp4">Download the ending</a>
-              </video>
-            </details>
-            <a class="video-link" href="/media/cutscenes/audio-credits.txt">Video audio credits</a>
-          </template>
         </div>
       </section>
 

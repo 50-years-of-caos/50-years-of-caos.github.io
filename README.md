@@ -18,7 +18,7 @@ npm run preview
 
 ## Launch and downloads
 
-The countdown reads the timestamp from the release date in `index.html`. It counts down to December 12, 2026 at 16:00 São Paulo time (19:00 UTC). When the countdown ends, the landing reveals the cutscene players and requests the download list from the published release. Play in browser is available before and after the countdown.
+The countdown reads the timestamp from the release date in `index.html`. It counts down to December 12, 2026 at 16:00 São Paulo time (19:00 UTC). When the countdown ends, the landing requests the download list from the published release. Play in browser is available before and after the countdown.
 
 The page watches the `mojo-latest` release tag in [`romajs/game-downloads`](https://github.com/romajs/game-downloads). Publish the packages below with those exact names to enable the matching buttons:
 
@@ -41,6 +41,6 @@ To update the route, build the standard edition with `make package-web` in the g
 
 The images in `public/images/` include original game assets and landing page illustrations based on them. `asset-sources.md` records their sources.
 
-## Cutscenes
+## Trailers
 
-The Cutscenes section on the landing hosts the birthday edition’s opening and ending. The ending is behind a spoiler disclosure. The old `/videos/` bookmark redirects to that section. Pages downloads the two MP4s, the opening poster and the audio credits from the versioned video release and checks them against `scripts/cutscenes.sha256`.
+The Trailers section sits directly below the hero and offers the birthday edition’s opening and ending before and after launch. The ending carries a spoiler warning. The old `/videos/` bookmark redirects to that section. Pages downloads the two MP4s, the opening poster and the audio credits from the versioned video release and checks them against `scripts/cutscenes.sha256`.
