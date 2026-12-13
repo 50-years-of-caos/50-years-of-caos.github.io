@@ -738,14 +738,6 @@ h2 {
   mix-blend-mode: screen;
 }
 
-.asset-credits {
-  display: block;
-  margin-top: 0.35rem;
-  color: var(--muted);
-  font-size: 0.87rem;
-  text-underline-offset: 0.16em;
-}
-
 .finale {
   background:
     radial-gradient(ellipse at 75% 48%, #3b252e, transparent 65%),
