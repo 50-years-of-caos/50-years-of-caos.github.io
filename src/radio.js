@@ -5,77 +5,88 @@ const tracks = [
     label: "Title Theme",
     file: "level-3.mp3",
     artist: "Juhani Junkala",
-    credit: "Level 3 · 5 Chiptunes (Action) · CC0 1.0",
+    name: "Level 3",
+    credit: "5 Chiptunes (Action) · CC0 1.0",
     source: chiptunes,
   },
   {
     label: "Opening Cutscene",
     file: "opening.mp3",
     artist: "Juhani Junkala",
-    credit: "Title Screen · 5 Chiptunes (Action) · CC0 1.0",
+    name: "Title Screen",
+    credit: "5 Chiptunes (Action) · CC0 1.0",
     source: chiptunes,
   },
   {
     label: "OBSOLETE Awakens",
     file: "dark-intro.mp3",
     artist: "Nikke",
-    credit: "Dark Intro · CC0 1.0",
+    name: "Dark Intro",
+    credit: "CC0 1.0",
     source: "https://opengameart.org/content/dark-intro",
   },
   {
     label: "Made in Germany",
     file: "level-1.mp3",
     artist: "Juhani Junkala",
-    credit: "Level 1 · 5 Chiptunes (Action) · CC0 1.0",
+    name: "Level 1",
+    credit: "5 Chiptunes (Action) · CC0 1.0",
     source: chiptunes,
   },
   {
     label: "Heavy Metal Madness",
     file: "megasong.mp3",
     artist: "Emma_MA",
-    credit: "Megasong · CC0 1.0",
+    name: "Megasong",
+    credit: "CC0 1.0",
     source: "https://opengameart.org/content/megasong",
   },
   {
     label: "Brazil.exe",
     file: "lagoa-v2.mp3",
     artist: "Kevin MacLeod",
-    credit: "Lagoa v2 · incompetech.com · CC BY 4.0 · Web level adjusted",
+    name: "Lagoa v2",
+    credit: "incompetech.com · CC BY 4.0 · Web level adjusted",
     source: "https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100865",
   },
   {
     label: "The Crypto Mines",
     file: "jail-break.mp3",
     artist: "Szymat",
-    credit: "Jail Break · Szymon Matuszewski · Little Game Music Pack · CC BY 3.0 · Web level adjusted",
+    name: "Jail Break",
+    credit: "Szymon Matuszewski · Little Game Music Pack · CC BY 3.0 · Web level adjusted",
     source: "https://opengameart.org/content/little-game-music-pack",
   },
   {
     label: "The Artificial Idiocracy",
     file: "level-2.mp3",
     artist: "Juhani Junkala",
-    credit: "Level 2 · 5 Chiptunes (Action) · CC0 1.0",
+    name: "Level 2",
+    credit: "5 Chiptunes (Action) · CC0 1.0",
     source: chiptunes,
   },
   {
     label: "The Birthday Party",
     file: "birthday-cake.mp3",
     artist: "Viktor Kraus",
-    credit: "Birthday Cake · CC BY 3.0 · Vienna Symphonic Library · Web level adjusted",
+    name: "Birthday Cake",
+    credit: "CC BY 3.0 · Vienna Symphonic Library · Web level adjusted",
     source: "https://opengameart.org/content/birthday-cake",
   },
   {
     label: "Final Toast & Score",
     file: "final-toast.mp3",
     artist: "ISAo",
-    credit: "A Second a Day From Birth · SOUND AIRYLUVS by ISAo · OGA-BY 3.0 · Web level adjusted",
+    name: "A Second a Day From Birth",
+    credit: "SOUND AIRYLUVS by ISAo · OGA-BY 3.0 · Web level adjusted",
     source: "https://opengameart.org/content/funny-and-cute-acoustic-ending-theme",
   },
   {
     label: "Game Over",
     file: "game-over.mp3",
     artist: "Joth",
-    credit: "Bossa Nova (8bit Bossa) · CC0 1.0",
+    name: "Bossa Nova (8bit Bossa)",
+    credit: "CC0 1.0",
     source: "https://opengameart.org/content/bossa-nova",
   },
 ];
@@ -86,7 +97,7 @@ export function startRadio() {
 
   const audio = radio.querySelector("audio");
   const title = radio.querySelector("[data-radio-title]");
-  const artist = radio.querySelector("[data-radio-artist]");
+  const credit = radio.querySelector("[data-radio-credit]");
   const picker = radio.querySelector("[data-radio-picker]");
   const play = radio.querySelector("[data-radio-play]");
   const mute = radio.querySelector("[data-radio-mute]");
@@ -140,10 +151,10 @@ export function startRadio() {
     const track = tracks[selected];
     picker.selectedIndex = selected;
     title.textContent = track.label;
-    artist.textContent = track.artist;
-    artist.href = track.source;
-    artist.title = track.credit;
-    artist.setAttribute("aria-label", `${track.artist}. ${track.credit}. Opens in a new tab.`);
+    credit.textContent = `${track.name} · ${track.artist}`;
+    credit.href = track.source;
+    credit.title = track.credit;
+    credit.setAttribute("aria-label", `${credit.textContent} (opens in a new tab)`);
     progress.value = 0;
   }
 

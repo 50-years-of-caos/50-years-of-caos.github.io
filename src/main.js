@@ -190,6 +190,17 @@ async function loadRelease() {
   }
 }
 
+function startVideoCredits() {
+  const dialog = document.querySelector("#video-credits");
+  const trigger = document.querySelector("[data-open-video-credits]");
+
+  trigger.addEventListener("click", () => dialog.showModal());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
+startVideoCredits();
 startMissionGallery();
 startCountdown();
 startRadio();
