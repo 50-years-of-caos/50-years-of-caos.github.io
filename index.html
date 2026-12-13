@@ -72,11 +72,6 @@
                 Play in browser
                 <span class="button-arrow" aria-hidden="true">→</span>
               </a>
-              <a class="button button-secondary" href="#downloads">
-                <span class="menu-cursor" aria-hidden="true"></span>
-                Get the game
-                <span class="button-arrow" aria-hidden="true">↓</span>
-              </a>
             </div>
             <dl class="countdown" data-countdown aria-label="Time until release" hidden>
               <div>
@@ -120,7 +115,11 @@
             </article>
           </div>
           <button class="credits-trigger" type="button" data-open-video-credits aria-haspopup="dialog" aria-controls="video-credits">
-            Video audio credits <span aria-hidden="true">+</span>
+            Video audio credits
+            <svg width="20" height="15" viewBox="0 0 16 12" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges">
+              <path fill-rule="evenodd" d="M6 1h4v1h2v1h2v1h1v1h1v2h-1v1h-1v1h-2v1h-2v1H6v-1H4V9H2V8H1V7H0V5h1V4h1V3h2V2h2Zm0 2v1H4v1H2v2h2v1h2v1h4V8h2V7h2V5h-2V4h-2V3Z" />
+              <path d="M6 4h4v4H6z" />
+            </svg>
           </button>
           <dialog class="credits-dialog" id="video-credits" aria-labelledby="video-credits-title">
             <header class="credits-header">
@@ -146,7 +145,7 @@
                     <p>Posted by TheClassyMess on MyInstants. Trimmed with fades for OBSOLETE’s first laugh.</p>
                   </li>
                   <li>
-                    <a href="https://www.myinstants.com/en/instant/risa-austin-powers-60400/" target="_blank" rel="noopener">Risa Austin Powers</a>
+                    <a href="https://www.myinstants.com/en/instant/risa-austin-powers-60400/" target="_blank" rel="noopener">Austin Powers Laugh</a>
                     <p>Posted by piricuaquis on MyInstants. Trimmed, lowered by 3 dB and faded for the CRT smile.</p>
                   </li>
                   <li>
@@ -295,67 +294,6 @@
           </figure>
         </div>
       </section>
-
-      <section class="downloads" id="downloads" aria-labelledby="downloads-title" tabindex="-1">
-        <div class="section-inner downloads-layout">
-          <div>
-            <h2 id="downloads-title" data-reveal>Get the game.</h2>
-            <p data-release-label data-reveal>Downloads unlock when the countdown ends.</p>
-            <a class="release-notes" data-release-notes hidden>Release notes ↗</a>
-            <a class="asset-credits" href="./asset-credits.txt">Asset credits</a>
-          </div>
-          <ul class="platforms">
-            <li class="platform-macos" data-platform="macos" data-reveal>
-              <div class="platform-name">
-                <span class="platform-icon"><img src="./icons/apple.svg" alt="" width="26" height="26" /></span>
-                <div><strong>macOS</strong><span>Apple Silicon / Intel</span></div>
-              </div>
-              <span class="platform-status" data-pending>At launch</span>
-              <a class="platform-download" data-download hidden aria-label="Download for macOS">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
-            </li>
-            <li class="platform-windows" data-platform="windows" data-reveal>
-              <div class="platform-name">
-                <span class="platform-icon"><img src="./icons/windows.svg" alt="" width="26" height="26" /></span>
-                <div><strong>Windows</strong><span>PC · x86-64</span></div>
-              </div>
-              <span class="platform-status" data-pending>At launch</span>
-              <a class="platform-download" data-download hidden aria-label="Download for Windows">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
-            </li>
-            <li class="platform-linux" data-platform="linux" data-reveal>
-              <div class="platform-name">
-                <span class="platform-icon"><img src="./icons/linux.svg" alt="" width="26" height="26" /></span>
-                <div><strong>Linux</strong><span>PC · x86-64</span></div>
-              </div>
-              <span class="platform-status" data-pending>At launch</span>
-              <a class="platform-download" data-download hidden aria-label="Download for Linux">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
-            </li>
-            <li class="platform-batocera" data-platform="retrobat" data-reveal>
-              <div class="platform-name">
-                <span class="platform-icon"><img src="./icons/windows.svg" alt="" width="26" height="26" /></span>
-                <div><strong>RetroBat</strong><span>Windows · x86-64</span></div>
-              </div>
-              <span class="platform-status" data-pending>At launch</span>
-              <a class="platform-download" data-download hidden aria-label="Download for RetroBat">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
-            </li>
-            <li class="platform-batocera" data-platform="batocera" data-reveal>
-              <div class="platform-name">
-                <span class="platform-icon"><img src="./icons/batocera.png" alt="" width="26" height="26" /></span>
-                <div><strong>Batocera</strong><span>PC · x86-64</span></div>
-              </div>
-              <span class="platform-status" data-pending>At launch</span>
-              <a class="platform-download" data-download hidden aria-label="Download for Batocera PC">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
-            </li>
-            <li class="platform-batocera" data-platform="pi5" data-reveal>
-              <div class="platform-name">
-                <span class="platform-icon"><img src="./icons/batocera.png" alt="" width="26" height="26" /></span>
-                <div><strong>Batocera</strong><span>Raspberry Pi 5 · ARM64</span></div>
-              </div>
-              <span class="platform-status" data-pending>At launch</span>
-              <a class="platform-download" data-download hidden aria-label="Download for Batocera on Raspberry Pi 5">Download <small data-size></small> <span aria-hidden="true">↓</span></a>
-            </li>
-          </ul>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
@@ -369,6 +307,7 @@
         <p class="footer-credit">
           Made with <span class="pixel-heart" role="img" aria-label="love"></span>
           by <a href="https://www.romajs.dev/games">Romualdo Santos</a>
+          <a class="asset-credits" href="./asset-credits.txt">Asset credits</a>
         </p>
       </div>
     </footer>

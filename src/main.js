@@ -1,16 +1,6 @@
 import "./style.css";
 import { startRadio } from "./radio.js";
 
-const RELEASE_API = "https://api.github.com/repos/romajs/game-downloads/releases/tags/mojo-latest";
-const EXPECTED_ASSETS = {
-  macos: "Oli-macOS.zip",
-  windows: "Oli-Windows-x86_64.zip",
-  linux: "Oli-Linux-x86_64.tar.gz",
-  batocera: "Oli-Batocera-x86_64.zip",
-  pi5: "Oli-Batocera-Pi5.zip",
-  retrobat: "Oli-RetroBat-x86_64.zip",
-};
-
 function startCountdown() {
   const clock = document.querySelector("[data-countdown]");
   const releaseAt = Date.parse(document.querySelector("#release-date").dateTime);
@@ -22,7 +12,6 @@ function startCountdown() {
     clock.hidden = remaining <= 0;
     if (clock.hidden) {
       clearInterval(timer);
-      revealDownloads();
       return;
     }
 
@@ -40,14 +29,6 @@ function startCountdown() {
 
   update();
   if (!clock.hidden) timer = setInterval(update, 1000);
-}
-
-function revealDownloads() {
-  document.querySelector("[data-release-label]").textContent = "Checking available downloads…";
-  document.querySelectorAll("[data-pending]").forEach(status => {
-    status.textContent = "Unavailable";
-  });
-  void loadRelease();
 }
 
 function startMissionGallery() {
@@ -150,44 +131,6 @@ function startParallax() {
 
   motion.addEventListener("change", configureMotion);
   configureMotion();
-}
-
-async function loadRelease() {
-  try {
-    const response = await fetch(RELEASE_API, { headers: { Accept: "application/vnd.github+json" } });
-    if (!response.ok) throw new Error("Download list unavailable.");
-
-    const release = await response.json();
-    let available = false;
-    for (const [platform, filename] of Object.entries(EXPECTED_ASSETS)) {
-      const asset = release.assets.find((item) => item.name === filename && item.state === "uploaded");
-      if (!asset) continue;
-
-      const row = document.querySelector(`[data-platform="${platform}"]`);
-      const link = row.querySelector("[data-download]");
-      link.href = asset.browser_download_url;
-      link.querySelector("[data-size]").textContent = `${(asset.size / 1024 / 1024).toFixed(1)} MB`;
-      row.querySelector("[data-pending]").hidden = true;
-      link.hidden = false;
-      available = true;
-    }
-
-    if (!available) {
-      document.querySelector("[data-release-label]").textContent = "Downloads are unavailable.";
-      return;
-    }
-
-    const releaseLabel = (release.name || release.tag_name || "")
-      .replace(/\bOli\b/gi, "")
-      .replace(/^[\s:–—-]+|[\s:–—-]+$/g, "");
-    document.querySelector("[data-release-label]").textContent = releaseLabel || "Latest release";
-    const notes = document.querySelector("[data-release-notes]");
-    notes.href = release.html_url;
-    notes.hidden = false;
-  } catch (error) {
-    document.querySelector("[data-release-label]").textContent = "Downloads are unavailable. Reload to retry.";
-    console.info("Could not load the public release.", error);
-  }
 }
 
 function startVideoCredits() {

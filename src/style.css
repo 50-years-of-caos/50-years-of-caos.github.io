@@ -527,21 +527,6 @@ h2 {
   box-shadow: inset 3px 0 var(--gold), 0 0 1.45rem #ffc45e40;
 }
 
-.button-secondary {
-  border-color: #62596b;
-  background: #23202e;
-  box-shadow: none;
-  color: #c6bfcc;
-}
-
-.button-secondary .menu-cursor { background: currentColor; }
-.button-secondary .button-arrow { color: inherit; }
-
-.button-secondary:hover, .button-secondary:focus-visible {
-  border-color: var(--gold);
-  box-shadow: none;
-}
-
 .button-arrow {
   color: var(--gold);
   transition: transform 180ms;
@@ -677,7 +662,7 @@ h2 {
   background: linear-gradient(90deg, var(--gold) 73%, transparent 73% 84%, var(--gold) 84%);
 }
 
-.story p, .mission-copy h3 + p, .downloads p {
+.story p, .mission-copy h3 + p {
   max-width: 41ch;
   margin-top: 1.2rem;
   color: var(--muted);
@@ -753,176 +738,13 @@ h2 {
   mix-blend-mode: screen;
 }
 
-.downloads {
-  scroll-margin-block-start: 1rem;
-  padding-block: clamp(3.7rem, 7vw, 6.5rem);
-  border-block: 1px solid var(--rule);
-  background:
-    radial-gradient(ellipse at 74% 10%, #382341 0%, transparent 66%),
-    #161526;
-}
-
-.downloads:focus-visible { outline: 2px solid var(--signal); outline-offset: -3px; }
-
-.downloads-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-  gap: clamp(1.6rem, 5vw, 4.5rem);
-  align-items: center;
-}
-
-.release-notes {
-  display: inline-block;
-  margin-top: 0.6rem;
-  color: var(--gold);
-}
-
 .asset-credits {
   display: block;
-  width: fit-content;
-  margin-top: 0.55rem;
+  margin-top: 0.35rem;
   color: var(--muted);
   font-size: 0.87rem;
   text-underline-offset: 0.16em;
 }
-
-.platforms {
-  margin: 0;
-  padding: clamp(0.4rem, 1.2vw, 0.85rem);
-  list-style: none;
-  display: grid;
-  gap: 0.45rem;
-  border: 1px solid #7b6b865c;
-  border-radius: 0.45rem;
-  background: #0c0b16b0;
-  box-shadow: inset 0 1px #d5aff011, 0 1rem 2.25rem #08061263;
-}
-
-.platforms li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 4.15rem;
-  padding: 0.65rem clamp(0.65rem, 1.7vw, 1rem);
-  border: 1px solid #66587568;
-  border-radius: 0.25rem;
-  background: linear-gradient(105deg, color-mix(in srgb, var(--platform-tint) 23%, #222036), #1b1729 57%);
-  transition: border-color 200ms, box-shadow 200ms;
-}
-
-.platforms li:has(.platform-download:not([hidden])) {
-  border-color: color-mix(in srgb, var(--platform-border) 59%, #222036);
-}
-
-.platforms li:focus-within {
-  border-color: var(--gold);
-  box-shadow: inset 3px 0 var(--gold);
-}
-
-.platform-name {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-}
-
-.platform-icon {
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: 2.55rem;
-  height: 2.55rem;
-  border: 1px solid var(--platform-border);
-  border-radius: 0.31rem;
-  background: var(--platform-tint);
-  box-shadow: inset 0 1px #ffffff30;
-  transition: transform 200ms;
-}
-
-.platform-icon img {
-  width: 1.46rem;
-  height: 1.46rem;
-  object-fit: contain;
-}
-
-.platform-macos {
-  --platform-border: #819eb8;
-  --platform-tint: #34475f;
-}
-
-.platform-macos .platform-icon img {
-  width: 1.28rem;
-  filter: invert(94%) sepia(8%) saturate(435%) hue-rotate(177deg) brightness(105%);
-}
-
-.platform-windows {
-  --platform-border: #568ec8;
-  --platform-tint: #b9dcff;
-}
-
-.platform-windows .platform-icon img { width: 1.2rem; }
-
-.platform-linux {
-  --platform-border: #b89150;
-  --platform-tint: #67502a;
-}
-
-.platform-batocera {
-  --platform-border: #a15d69;
-  --platform-tint: #542a3d;
-}
-
-.platform-name strong {
-  display: block;
-  font-size: 1.17rem;
-}
-
-.platform-name span,
-.platform-status,
-.platform-download small {
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
-.platform-download {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2.65rem;
-  padding: 0.38rem 0.65rem;
-  border: 1px solid #c38a465e;
-  border-radius: 0.22rem;
-  background: #65413938;
-  color: var(--text);
-  font-weight: 700;
-  text-decoration: none;
-  transition: background-color 180ms, border-color 180ms, color 180ms;
-}
-
-.platform-download:hover, .platform-download:focus-visible {
-  border-color: var(--gold);
-  background: #65413985;
-  color: var(--gold);
-}
-
-.platform-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.44rem;
-  font-family: var(--readout);
-  font-size: 0.75rem;
-}
-
-.platform-status::before {
-  content: "";
-  width: 0.32rem;
-  height: 0.32rem;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-}
-
-.platform-download small { font-weight: normal; }
 
 .finale {
   background:
@@ -1003,12 +825,6 @@ h2 {
 
   .story-shot:hover .story-art { filter: saturate(1.09) brightness(1.06); }
 
-  .platforms li:hover {
-    border-color: var(--platform-border);
-    box-shadow: inset 2px 0 var(--platform-border);
-  }
-
-  .platforms li:hover .platform-icon { transform: translateY(-2px); }
   .scene:hover { box-shadow: 0 0 0 1px #cf9b6f, 0 1.15rem 2.5rem #09060dc7; }
   .console-mark:hover { filter: drop-shadow(0 0 0.4rem #84c9ff55); }
 }
@@ -1081,7 +897,7 @@ h2 {
 
   .scope-orbit { top: 38%; }
 
-  .story-layout, .mission-panel, .downloads-layout {
+  .story-layout, .mission-panel {
     grid-template-columns: 1fr;
   }
 
@@ -1100,19 +916,13 @@ h2 {
   }
 }
 
-@media (max-width: 26rem) {
-  .platform-status { margin-left: 3.45rem; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-title, .scope-trace-loop { animation: none; }
   .hero-title::after { display: none; }
   .cake-scene { transform: none; }
-  .button, .button-arrow, .story-shot, .story-art, .mission-tabs button, .platforms li, .platform-icon,
-  .platform-download, .scene, .console-mark { transition: none; }
+  .button, .button-arrow, .story-shot, .story-art, .mission-tabs button, .scene, .console-mark { transition: none; }
   .button:hover .button-arrow { transform: none; }
-  .platforms li:hover .platform-icon { transform: none; }
 }
 
 .trailers {
@@ -1178,15 +988,12 @@ h2 {
 }
 
 .credits-trigger {
+  justify-self: end;
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
   min-height: 2.75rem;
   padding: 0.45rem 0.8rem;
-}
-
-.credits-trigger span {
-  font: 700 0.9rem var(--readout);
 }
 
 .credits-trigger:hover,
