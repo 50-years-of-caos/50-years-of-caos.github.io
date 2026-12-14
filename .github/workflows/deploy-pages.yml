@@ -27,8 +27,8 @@ jobs:
       - run: npm run build
       - name: Install the browser build
         env:
-          WEB_RELEASE: https://github.com/romajs/game-downloads/releases/download/mojo-web-standard-4fdd7ee
-          WEB_SHA256: 270315cbb1891de03d94897702dacc0ec3f9fef5db589ae3b104904b6b355e96
+          WEB_RELEASE: https://github.com/romajs/game-downloads/releases/download/mojo-web-startup-5081a91
+          WEB_SHA256: 2aaea35372d078368b9c46b02a5238ad558adf1cdb7fe96e95530a04b12db229
         run: |
           archive="$RUNNER_TEMP/Oli-Web.zip"
           curl --fail --location --silent --show-error --retry 3 "$WEB_RELEASE/Oli-Web.zip" --output "$archive"
@@ -36,6 +36,7 @@ jobs:
           mkdir -p dist/play
           unzip -q "$archive" -d dist/play
           test -s dist/play/index.html
+          test -s dist/play/index.js
           test -s dist/play/index.pck
           test -s dist/play/index.wasm
           node scripts/brand-play.mjs dist
