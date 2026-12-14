@@ -81,7 +81,7 @@ The station uses music from the public game and the verified recording of Jail B
 The opening is a 720p, 60 fps capture of birthday Web revision `a03f167`,
 including its original Dr. Evil and Austin audio cues. The approved ending
 and opening poster are from revision `c9de2b8`. The
-[credits edition](https://github.com/romajs/game-downloads/releases/tag/mojo-videos-credits-20261214)
+[credits edition](https://github.com/romajs/game-downloads/releases/tag/mojo-videos-credits-20261214-r2)
 appends the black-and-white end credits to each recording after a fade to black.
 The ending transitions after the score screen, before returning to the title.
 The videos and audio credits are served under `/media/cutscenes/`. See
