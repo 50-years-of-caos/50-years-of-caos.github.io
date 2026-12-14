@@ -42,7 +42,7 @@ jobs:
           node scripts/brand-play.mjs dist
       - name: Install the cutscene videos
         env:
-          VIDEO_RELEASE: https://github.com/romajs/game-downloads/releases/download/mojo-videos-a03f167
+          VIDEO_RELEASE: https://github.com/romajs/game-downloads/releases/download/mojo-videos-credits-20261214
         run: |
           mkdir -p dist/media/cutscenes
           cd dist/media/cutscenes
