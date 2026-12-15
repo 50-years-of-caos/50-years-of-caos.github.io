@@ -27,8 +27,8 @@ jobs:
       - run: npm run build
       - name: Install the browser build
         env:
-          WEB_RELEASE: https://github.com/romajs/game-downloads/releases/download/mojo-web-startup-5081a91
-          WEB_SHA256: 2aaea35372d078368b9c46b02a5238ad558adf1cdb7fe96e95530a04b12db229
+          WEB_RELEASE: https://github.com/romajs/game-downloads/releases/download/mojo-web-dc4bf1b
+          WEB_SHA256: f4cfdc7524294dba98d7531c12a8c7b2fdbaa12ed3e95020edd18e905477138e
         run: |
           archive="$RUNNER_TEMP/Oli-Web.zip"
           curl --fail --location --silent --show-error --retry 3 "$WEB_RELEASE/Oli-Web.zip" --output "$archive"
@@ -42,7 +42,7 @@ jobs:
           node scripts/brand-play.mjs dist
       - name: Install the cutscene videos
         env:
-          VIDEO_RELEASE: https://github.com/romajs/game-downloads/releases/download/mojo-videos-credits-20261214-r2
+          VIDEO_RELEASE: https://github.com/romajs/game-downloads/releases/download/mojo-videos-desmond-20261215
         run: |
           mkdir -p dist/media/cutscenes
           cd dist/media/cutscenes
